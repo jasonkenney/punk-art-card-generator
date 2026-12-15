@@ -227,8 +227,10 @@
             <b class="b">&amp;</b>
             <b class="c">Easy</b>
             <b class="d">PLAYTEST</b>
+            <b class="b">cards</b>
         </h1>
-        <p>Drop in a CSV of cards and get photocopied, ransom-note proxies. Every card gets its own layout, so no two look the same. Print the PDF at 100% (actual size) for 63 × 88 mm cards.</p>
+        <p>Upload a CSV file, get a whole playtest deck. Pick a style for all or card by card. Get public domain images or upload your own. Dang, this is quick and easy!</p>
+        <p>Download and print the PDF at 100% (actual size) for 2.5 × 3.5 in cards. Or get a ZIP of indvidual PNG files.</p>
     </header>
     <div class="bar">
         <div class="wrap">
@@ -284,6 +286,7 @@
                 </label>
             </span>
             <button id="shuffle" type="button">Shuffle layouts</button>
+            <p>
             <label class="chk">
                 <input id="border" type="checkbox">
                  Black border
@@ -303,11 +306,11 @@
             <label class="rng">
                 Art lightness 
                 <input id="light" type="range" min="-50" max="50" value="0">
-            </label>
+            </label><p>Paper Size:
             <select id="paper" aria-label="Paper size">
                 <option value="letter">Letter</option>
                 <option value="a4">A4</option>
-            </select>
+            </select> Gaps:
             <select id="gap" aria-label="Spacing">
                 <option value="0">Cards touching</option>
                 <option value="2">2 mm gaps</option>
@@ -486,11 +489,7 @@
                 <input type="checkbox" id="sAic" checked>
                  Art Institute of Chicago
             </label>
-            <label>
-                <input type="checkbox" id="sSi">
-                 Smithsonian
-            </label>
-            <input type="text" id="siKey" placeholder="api.data.gov key" aria-label="Smithsonian API key">
+
             <label>
                 <input type="checkbox" id="prints" checked>
                  Prefer prints &amp; engravings
