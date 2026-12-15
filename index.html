@@ -910,6 +910,151 @@
         </div>
     </section>
 
+    <style>
+    .add {
+        padding: 36px 0 56px;
+        border-top: 2px solid var(--line)
+    }
+
+    .add h2 {
+        font-family: Anton, Impact, sans-serif;
+        font-weight: 400;
+        font-size: 30px;
+        line-height: 1.05;
+        margin: 0 0 6px
+    }
+
+    .add p {
+        margin: 0 0 16px;
+        color: var(--mute);
+        font-size: 14px
+    }
+
+    .af {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+        gap: 12px 16px
+    }
+
+    .af label {
+        display: grid;
+        gap: 4px;
+        font-weight: 700;
+        font-size: 14px
+    }
+
+    .af .wide {
+        grid-column: 1/-1
+    }
+
+    .af input[type=text], .af input[type=number], .af textarea {
+        font: 16px "Courier Prime", monospace;
+        min-height: 44px;
+        padding: 8px 10px;
+        border: 2px solid var(--line);
+        background: var(--card);
+        color: var(--ink);
+        border-radius: 0;
+        width: 100%
+    }
+
+    .af textarea {
+        min-height: 96px;
+        resize: vertical
+    }
+
+    .af small {
+        font-weight: 400;
+        color: var(--mute)
+    }
+
+    .add .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-top: 14px
+    }
+
+    #addBtn {
+        background: var(--pink);
+        color: #111;
+        border-color: #111
+    }
+
+    #addMsg {
+        font-size: 14px;
+        color: var(--mute)
+    }
+
+    @keyframes flash {
+        0% {
+            outline:4px solid var(--pink)
+        }
+
+        100% {
+            outline: 4px solid transparent
+        }
+    }
+
+    figure.new .cv {
+        animation: flash 1.6s ease-out 2
+    }
+    </style>
+    <section class="wrap add" id="addCard">
+        <h2>Add a card</h2>
+        <p>Fill in the fields and add it as the next card in the deck. It's also added to the CSV above, so it's included in exports and edits.</p>
+        <form class="af" id="af" autocomplete="off">
+            <label>
+                Name 
+                <small>(required)</small>
+                <input type="text" id="fName" required placeholder="Xerox Wraith">
+            </label>
+            <label>
+                Mana cost 
+                <small>{2}{B} or 2B</small>
+                <input type="text" id="fCost" placeholder="{2}{B}">
+            </label>
+            <label>
+                Type line
+                <input type="text" id="fType" placeholder="Creature — Spirit">
+            </label>
+            <label>
+                Power / toughness 
+                <small>or loyalty</small>
+                <input type="text" id="fPt" placeholder="2/2">
+            </label>
+            <label class="wide">
+                Rules text 
+                <small>Use {T}, {R}, {2} for symbols. Press Enter for a new line.</small>
+                <textarea id="fText" placeholder="Flying"></textarea>
+            </label>
+            <label class="wide">
+                Flavor text
+                <textarea id="fFlavor" style="min-height:60px" placeholder="Every copy a little darker than the last."></textarea>
+            </label>
+            <label>
+                Copies
+                <input type="number" id="fQty" min="1" max="99" value="1">
+            </label>
+            <label>
+                Art search words 
+                <small>optional</small>
+                <input type="text" id="fSearch" placeholder="skeleton woodcut">
+            </label>
+            <label>
+                Art image 
+                <small>optional</small>
+                <input type="file" id="fArt" accept="image/*" style="min-height:44px">
+            </label>
+        </form>
+        <div class="row">
+            <button type="button" id="addBtn">Add card to deck</button>
+            <button type="button" id="addClear">Clear form</button>
+            <span id="addMsg" role="status"></span>
+        </div>
+    </section>
+
     <script>
     {
         const $ = s => document.querySelector(s);
@@ -2786,454 +2931,6 @@
             } catch {}
         };
 
-        function renderDeco(x, r, c, s) {
-            const p = r.pick([{
-                    bg: '#121417',
-                    g: '#c9a44c',
-                    c: '#efe6cf',
-                    a: '#2c5d63'
-                }, {
-                    bg: '#0f2a2e',
-                    g: '#d4af5a',
-                    c: '#f3ead4',
-                    a: '#9c2f2f'
-                }, {
-                    bg: '#1b1530',
-                    g: '#c9a44c',
-                    c: '#efe6cf',
-                    a: '#3a7d6b'
-                }, {
-                    bg: '#0e2a1f',
-                    g: '#c9a44c',
-                    c: '#efe6cf',
-                    a: '#7a1f2b'
-                }, {
-                    bg: '#111214',
-                    g: '#c8ccd2',
-                    c: '#f2f2f2',
-                    a: '#3d5a80'
-                }, {
-                    bg: '#2a0f14',
-                    g: '#d8b46a',
-                    c: '#f3e6d0',
-                    a: '#1f4f5a'
-                }]),
-                D = '"Limelight",serif',
-                J = f => `400 ${f}px "Josefin Sans",sans-serif`,
-                JB = f => `700 ${f}px "Josefin Sans",sans-serif`;
-            x.fillStyle = p.bg;
-            x.fillRect(0, 0, W, H);
-            const step = (i, st) => {
-                x.beginPath();
-                x.moveTo(i + st * 2, i);
-                x.lineTo(W - i - st * 2, i);
-                x.lineTo(W - i - st * 2, i + st);
-                x.lineTo(W - i - st, i + st);
-                x.lineTo(W - i - st, i + st * 2);
-                x.lineTo(W - i, i + st * 2);
-                x.lineTo(W - i, H - i - st * 2);
-                x.lineTo(W - i - st, H - i - st * 2);
-                x.lineTo(W - i - st, H - i - st);
-                x.lineTo(W - i - st * 2, H - i - st);
-                x.lineTo(W - i - st * 2, H - i);
-                x.lineTo(i + st * 2, H - i);
-                x.lineTo(i + st * 2, H - i - st);
-                x.lineTo(i + st, H - i - st);
-                x.lineTo(i + st, H - i - st * 2);
-                x.lineTo(i, H - i - st * 2);
-                x.lineTo(i, i + st * 2);
-                x.lineTo(i + st, i + st * 2);
-                x.lineTo(i + st, i + st);
-                x.lineTo(i + st * 2, i + st);
-                x.closePath()
-            };
-            x.strokeStyle = p.g;
-            x.lineWidth = 3.5;
-            step(16, 12);
-            x.stroke();
-            x.lineWidth = 1.2;
-            step(28, 10);
-            x.stroke();
-            const cost = costSyms(c.cost).join('');
-            x.textAlign = 'center';
-            x.textBaseline = 'middle';
-            if (cost) {
-                x.font = JB(24);
-                const cw = Math.max(54, x.measureText(cost).width + 40);
-                x.fillStyle = p.g;
-                x.beginPath();
-                x.moveTo(W / 2 - cw / 2, 58);
-                x.lineTo(W / 2 - cw / 2 + 18, 40);
-                x.lineTo(W / 2 + cw / 2 - 18, 40);
-                x.lineTo(W / 2 + cw / 2, 58);
-                x.lineTo(W / 2 + cw / 2 - 18, 76);
-                x.lineTo(W / 2 - cw / 2 + 18, 76);
-                x.closePath();
-                x.fill();
-                x.fillStyle = p.bg;
-                x.fillText(cost, W / 2, 60)
-            }
-            const nm = c.name.toUpperCase();
-            ls(x, '3px');
-            const nf = fitName(x, nm, f => `400 ${f}px ${D}`, 50, 20, W - 130);
-            x.font = `400 ${nf}px ${D}`;
-            x.fillStyle = p.g;
-            x.fillText(nm, W / 2, cost ? 112 : 96);
-            ls(x, '0px');
-            const ay = cost ? 148 : 132,
-                ax = 78,
-                aw = W - 156,
-                paras = mkParas(c, J, f => `italic 300 ${f}px "Josefin Sans",sans-serif`, p.c, p.g);
-            const bottom = H - (c.pt ? 112 : 70);
-            let T = fitText(x, paras, W - 150, bottom - (ay + 280 + 64), 26, 13, 1.2);
-            const ah = Math.max(240, bottom - T.th - ay - 64);
-            x.save();
-            x.strokeStyle = p.g;
-            x.globalAlpha = .35;
-            x.lineWidth = 1.2;
-            for (let i = 0; i <= 26; i++) {
-                const a = Math.PI + i / 26 * Math.PI;
-                x.beginPath();
-                x.moveTo(W / 2, ay + ah);
-                x.lineTo(W / 2 + Math.cos(a) * 700, ay + ah + Math.sin(a) * 700);
-                x.stroke()
-            }
-            x.restore();
-            const zig = (o) => {
-                const s1 = 16;
-                x.beginPath();
-                x.moveTo(ax - o, ay + ah + o);
-                x.lineTo(ax - o, ay + s1 * 3 - o);
-                x.lineTo(ax + s1 - o, ay + s1 * 3 - o);
-                x.lineTo(ax + s1 - o, ay + s1 * 2 - o);
-                x.lineTo(ax + s1 * 2 - o, ay + s1 * 2 - o);
-                x.lineTo(ax + s1 * 2 - o, ay + s1 - o);
-                x.lineTo(ax + s1 * 3 - o, ay + s1 - o);
-                x.lineTo(ax + s1 * 3 - o, ay - o);
-                x.lineTo(ax + aw - s1 * 3 + o, ay - o);
-                x.lineTo(ax + aw - s1 * 3 + o, ay + s1 - o);
-                x.lineTo(ax + aw - s1 * 2 + o, ay + s1 - o);
-                x.lineTo(ax + aw - s1 * 2 + o, ay + s1 * 2 - o);
-                x.lineTo(ax + aw - s1 + o, ay + s1 * 2 - o);
-                x.lineTo(ax + aw - s1 + o, ay + s1 * 3 - o);
-                x.lineTo(ax + aw + o, ay + s1 * 3 - o);
-                x.lineTo(ax + aw + o, ay + ah + o);
-                x.closePath()
-            };
-            x.fillStyle = p.bg;
-            zig(8);
-            x.fill();
-            x.save();
-            zig(0);
-            x.clip();
-            placeArt(x, c, s, {
-                x: ax,
-                y: ay,
-                w: aw,
-                h: ah
-            }, src => gmap(src, [p.bg, p.a, p.g, p.c]));
-            x.restore();
-            x.strokeStyle = p.g;
-            x.lineWidth = 3;
-            zig(0);
-            x.stroke();
-            x.lineWidth = 1;
-            zig(8);
-            x.stroke();
-            let y = ay + ah + 34;
-            x.strokeStyle = p.g;
-            x.lineWidth = 1.5;
-            x.beginPath();
-            x.moveTo(70, y);
-            x.lineTo(W / 2 - 20, y);
-            x.moveTo(W / 2 + 20, y);
-            x.lineTo(W - 70, y);
-            x.stroke();
-            x.fillStyle = p.g;
-            x.beginPath();
-            x.moveTo(W / 2, y - 9);
-            x.lineTo(W / 2 + 10, y);
-            x.lineTo(W / 2, y + 9);
-            x.lineTo(W / 2 - 10, y);
-            x.closePath();
-            x.fill();
-            if (c.type) {
-                ls(x, '2px');
-                x.font = JB(17);
-                x.fillStyle = p.g;
-                x.fillText(c.type.toUpperCase(), W / 2, y + 24);
-                ls(x, '0px')
-            }
-            x.textBaseline = 'alphabetic';
-            drawFit(x, T, W / 2, y + 40, 1.2, p.c, 'center');
-            if (c.pt) {
-                x.font = `400 34px ${D}`;
-                const pw = x.measureText(c.pt).width + 46,
-                    py = H - 100;
-                x.fillStyle = p.g;
-                x.beginPath();
-                x.moveTo(W / 2 - pw / 2, py + 20);
-                x.lineTo(W / 2 - pw / 2 + 14, py);
-                x.lineTo(W / 2 + pw / 2 - 14, py);
-                x.lineTo(W / 2 + pw / 2, py + 20);
-                x.lineTo(W / 2 + pw / 2 - 14, py + 40);
-                x.lineTo(W / 2 - pw / 2 + 14, py + 40);
-                x.closePath();
-                x.fill();
-                x.fillStyle = p.bg;
-                x.textAlign = 'center';
-                x.textBaseline = 'middle';
-                x.fillText(c.pt, W / 2, py + 22)
-            }
-            if (st.mark) {
-                x.font = J(12);
-                x.fillStyle = p.g;
-                x.textAlign = 'center';
-                x.textBaseline = 'alphabetic';
-                x.fillText('PROXY — NOT FOR SALE', W / 2, H - 40)
-            }
-            if (st.border) {
-                x.fillStyle = '#111';
-                x.beginPath();
-                x.rect(0, 0, W, H);
-                x.rect(24, 24, W - 48, H - 48);
-                x.fill('evenodd')
-            }
-        }
-
-        function renderNouveau(x, r, c, s) {
-            const p = r.pick([{
-                    bg: '#efe3c8',
-                    f: '#5f7044',
-                    a: '#b5603b',
-                    g: '#c9a24a',
-                    ink: '#3a2b1d',
-                    hl: '#e6d3a8'
-                }, {
-                    bg: '#eadfd0',
-                    f: '#45606b',
-                    a: '#a8475a',
-                    g: '#c49a4a',
-                    ink: '#2e2620',
-                    hl: '#dcccb5'
-                }, {
-                    bg: '#efe6d2',
-                    f: '#7a5a3a',
-                    a: '#3f6f6a',
-                    g: '#c9a24a',
-                    ink: '#33261a',
-                    hl: '#e3d2ae'
-                }, {
-                    bg: '#f1e2dc',
-                    f: '#7d4e57',
-                    a: '#3f6f6a',
-                    g: '#c9a24a',
-                    ink: '#33221f',
-                    hl: '#ead0c6'
-                }, {
-                    bg: '#e9efe6',
-                    f: '#1f5c5c',
-                    a: '#8a3b6b',
-                    g: '#c9a24a',
-                    ink: '#1f2a2a',
-                    hl: '#d3e2d6'
-                }]),
-                CZ = f => `700 ${f}px "Cinzel Decorative",serif`,
-                CG = f => `500 ${f}px "Cormorant Garamond",serif`,
-                CGI = f => `italic 500 ${f}px "Cormorant Garamond",serif`;
-            x.fillStyle = p.bg;
-            x.fillRect(0, 0, W, H);
-            const rr = (X, Y, w, h, rad) => {
-                x.beginPath();
-                x.roundRect ? x.roundRect(X, Y, w, h, rad) : x.rect(X, Y, w, h)
-            };
-            x.strokeStyle = p.f;
-            x.lineWidth = 4;
-            rr(16, 16, W - 32, H - 32, 26);
-            x.stroke();
-            x.lineWidth = 1.5;
-            rr(28, 28, W - 56, H - 56, 18);
-            x.stroke();
-            const hx = W / 2,
-                hy = 300,
-                hr = 238;
-            x.fillStyle = p.hl;
-            x.beginPath();
-            x.arc(hx, hy, hr, 0, 7);
-            x.fill();
-            x.strokeStyle = p.g;
-            x.lineWidth = 7;
-            x.stroke();
-            x.lineWidth = 1.5;
-            x.strokeStyle = p.f;
-            x.beginPath();
-            x.arc(hx, hy, hr - 16, 0, 7);
-            x.stroke();
-            for (let i = 0; i < 48; i++) {
-                const a = i / 48 * Math.PI * 2;
-                x.beginPath();
-                x.moveTo(hx + Math.cos(a) * (hr - 16), hy + Math.sin(a) * (hr - 16));
-                x.lineTo(hx + Math.cos(a) * (hr - 4), hy + Math.sin(a) * (hr - 4));
-                x.stroke();
-                if (i % 2 === 0) {
-                    x.fillStyle = i % 4 ? p.a : p.f;
-                    x.beginPath();
-                    x.arc(hx + Math.cos(a) * (hr - 10), hy + Math.sin(a) * (hr - 10), 2.5, 0, 7);
-                    x.fill()
-                }
-            }
-            const vine = (sx) => {
-                const X = v => sx > 0 ? v : W - v;
-                x.strokeStyle = p.f;
-                x.lineWidth = 3;
-                x.beginPath();
-                x.moveTo(X(44), H - 56);
-                x.bezierCurveTo(X(10), H * .62, X(96), H * .5, X(52), H * .34);
-                x.bezierCurveTo(X(26), H * .24, X(70), H * .14, X(96), H * .12);
-                x.stroke();
-                x.beginPath();
-                x.arc(X(104), H * .12 + 8, 10, Math.PI * 1.2, Math.PI * 3.1);
-                x.stroke();
-                [[.7, -1], [.58, 1], [.45, -1], [.32, 1], [.22, -1]].forEach(([t, sd], i) => {
-                    const yy = H * t,
-                        xx = X(40 + Math.sin(t * 12) * 16);
-                    x.fillStyle = i % 2 ? p.f : p.a;
-                    x.beginPath();
-                    x.ellipse(xx + sd * 14 * (sx > 0 ? 1 : -1), yy, 13, 6, sd * .7 * (sx > 0 ? 1 : -1), 0, 7);
-                    x.fill()
-                })
-            };
-            vine(1);
-            vine(-1);
-            const ax = W / 2 - 190,
-                aw = 380,
-                ay = 96,
-                ah = 380,
-                arch = o => {
-                    x.beginPath();
-                    x.moveTo(ax - o, ay + ah + o);
-                    x.lineTo(ax - o, ay + aw / 2);
-                    x.arc(ax + aw / 2, ay + aw / 2, aw / 2 + o, Math.PI, 0);
-                    x.lineTo(ax + aw + o, ay + ah + o);
-                    x.closePath()
-                };
-            x.fillStyle = p.bg;
-            arch(10);
-            x.fill();
-            x.save();
-            arch(0);
-            x.clip();
-            placeArt(x, c, s, {
-                x: ax,
-                y: ay,
-                w: aw,
-                h: ah
-            }, src => tint(src, p.ink, p.bg, p.hl, '#b89a6a', .6));
-            x.restore();
-            x.strokeStyle = p.f;
-            x.lineWidth = 4;
-            arch(0);
-            x.stroke();
-            x.lineWidth = 1.5;
-            arch(10);
-            x.stroke();
-            const cost = costSyms(c.cost).join('');
-            x.textAlign = 'center';
-            x.textBaseline = 'middle';
-            if (cost) {
-                x.font = CZ(22);
-                const cr = Math.max(30, x.measureText(cost).width / 2 + 16);
-                x.fillStyle = p.g;
-                x.beginPath();
-                x.arc(W / 2, 62, cr, 0, 7);
-                x.fill();
-                x.strokeStyle = p.f;
-                x.lineWidth = 3;
-                x.stroke();
-                x.fillStyle = p.ink;
-                x.fillText(cost, W / 2, 64)
-            }
-            const by = ay + ah + 8,
-                bh = 66,
-                bw = W - 110;
-            x.fillStyle = p.f;
-            x.beginPath();
-            x.moveTo(W / 2 - bw / 2, by);
-            x.lineTo(W / 2 + bw / 2, by);
-            x.quadraticCurveTo(W / 2 + bw / 2 + 26, by + bh / 2, W / 2 + bw / 2, by + bh);
-            x.lineTo(W / 2 - bw / 2, by + bh);
-            x.quadraticCurveTo(W / 2 - bw / 2 - 26, by + bh / 2, W / 2 - bw / 2, by);
-            x.fill();
-            x.strokeStyle = p.g;
-            x.lineWidth = 2;
-            x.stroke();
-            const nf = fitName(x, c.name, CZ, 36, 16, bw - 40);
-            x.font = CZ(nf);
-            x.fillStyle = p.bg;
-            x.fillText(c.name, W / 2, by + bh / 2 + 2);
-            let y = by + bh + 22;
-            if (c.type) {
-                x.font = CGI(24);
-                x.fillStyle = p.a;
-                x.fillText(c.type, W / 2, y);
-                y += 18
-            }
-            const pr = c.pt ? 60 : 0,
-                paras = mkParas(c, CG, CGI, p.ink, p.a),
-                pnl = {
-                    x: 62,
-                    y: y,
-                    w: W - 124,
-                    h: H - y - 46 - (c.pt ? 18 : 0)
-                };
-            x.fillStyle = 'rgba(255,252,240,.55)';
-            x.beginPath();
-            x.moveTo(pnl.x, pnl.y + pnl.h);
-            x.lineTo(pnl.x, pnl.y + 22);
-            x.quadraticCurveTo(pnl.x, pnl.y, pnl.x + 22, pnl.y);
-            x.lineTo(pnl.x + pnl.w - 22, pnl.y);
-            x.quadraticCurveTo(pnl.x + pnl.w, pnl.y, pnl.x + pnl.w, pnl.y + 22);
-            x.lineTo(pnl.x + pnl.w, pnl.y + pnl.h);
-            x.closePath();
-            x.fill();
-            x.strokeStyle = p.f;
-            x.lineWidth = 1.5;
-            x.stroke();
-            x.textBaseline = 'alphabetic';
-            const T = fitText(x, paras, pnl.w - 36 - (c.pt ? pr : 0), pnl.h - 20, 29, 14, 1.15);
-            drawFit(x, T, W / 2 - (c.pt ? pr / 2 : 0), pnl.y + 10 + (pnl.h - 20 - T.th) / 2, 1.15, p.ink, 'center');
-            if (c.pt) {
-                x.font = CZ(24);
-                const cx = pnl.x + pnl.w - 34,
-                    cy = pnl.y + pnl.h - 4;
-                x.fillStyle = p.g;
-                x.beginPath();
-                x.arc(cx, cy, 36, 0, 7);
-                x.fill();
-                x.strokeStyle = p.f;
-                x.lineWidth = 3;
-                x.stroke();
-                x.fillStyle = p.ink;
-                x.textAlign = 'center';
-                x.textBaseline = 'middle';
-                x.fillText(c.pt, cx, cy + 2)
-            }
-            if (st.mark) {
-                x.font = CGI(14);
-                x.fillStyle = p.f;
-                x.textAlign = 'center';
-                x.textBaseline = 'alphabetic';
-                x.fillText('Proxy — not for sale', W / 2, H - 34)
-            }
-            if (st.border) {
-                x.fillStyle = '#111';
-                x.beginPath();
-                x.rect(0, 0, W, H);
-                x.rect(24, 24, W - 48, H - 48);
-                x.fill('evenodd')
-            }
-        }
-
         function renderBauhaus(x, r, c, s) {
             const RED = '#d62828',
                 BLU = '#1d4e9e',
@@ -3396,214 +3093,6 @@
             }
         }
 
-        function renderSynth(x, r, c, s) {
-            const SV = r.pick([{
-                p: '#ff2fa0',
-                c: '#35e0ff',
-                sky: ['#0d0726', '#3a0f5a', '#a3246f'],
-                sun: ['#2a0a4a', '#c41f7a', '#ff7a5a', '#ffe08a'],
-                floor: '#12051f',
-                glow: '#ff5fa8'
-            }, {
-                p: '#ff8a3d',
-                c: '#3df2ff',
-                sky: ['#020a1f', '#14305e', '#ff7a3d'],
-                sun: ['#1a0f3a', '#ff3d6e', '#ffb13d', '#fff3a0'],
-                floor: '#06091a',
-                glow: '#ff9a4d'
-            }, {
-                p: '#ff9ad5',
-                c: '#7ff0e8',
-                sky: ['#2b1b4a', '#7f5fb0', '#ffb3d9'],
-                sun: ['#5b3d8a', '#ff7fc0', '#ffd3ea', '#fff7fb'],
-                floor: '#241536',
-                glow: '#ffb3dd'
-            }, {
-                p: '#39ff88',
-                c: '#ff3df0',
-                sky: ['#020f0a', '#0b3a2a', '#1f8a5a'],
-                sun: ['#04140d', '#1fb36a', '#9dff6a', '#f2ffcf'],
-                floor: '#03100a',
-                glow: '#59ff9a'
-            }]);
-            const OR = f => `900 ${f}px "Orbitron",sans-serif`,
-                EX = f => `500 ${f}px "Exo 2",sans-serif`,
-                EXI = f => `italic 400 ${f}px "Exo 2",sans-serif`,
-                PINK = SV.p,
-                CYAN = SV.c;
-            const hz = Math.round(r.f(470, 520)),
-                g = x.createLinearGradient(0, 0, 0, hz);
-            g.addColorStop(0, SV.sky[0]);
-            g.addColorStop(.55, SV.sky[1]);
-            g.addColorStop(1, SV.sky[2]);
-            x.fillStyle = g;
-            x.fillRect(0, 0, W, hz);
-            for (let i = 0; i < 70; i++) {
-                x.fillStyle = `rgba(255,255,255,${r.f(.2, .9)})`;
-                x.fillRect(r.f(0, W), r.f(0, hz * .6), r.f(1, 3), r.f(1, 3))
-            }
-            const sr = r.f(185, 215),
-                sx = W / 2,
-                sy = hz - sr * .45;
-            x.save();
-            x.shadowColor = PINK;
-            x.shadowBlur = 60;
-            x.fillStyle = SV.glow;
-            x.beginPath();
-            x.arc(sx, sy, sr, 0, 7);
-            x.fill();
-            x.restore();
-            x.save();
-            x.beginPath();
-            x.arc(sx, sy, sr, 0, 7);
-            x.clip();
-            placeArt(x, c, s, {
-                x: sx - sr,
-                y: sy - sr,
-                w: sr * 2,
-                h: sr * 2
-            }, src => gmap(src, SV.sun));
-            x.fillStyle = SV.sky[1];
-            for (let i = 0; i < 7; i++) {
-                const yy = sy + sr * .05 + i * sr * .14,
-                    hh = 2 + i * 3.2;
-                x.fillRect(sx - sr, yy, sr * 2, hh)
-            }
-            x.restore();
-            x.fillStyle = SV.floor;
-            x.fillRect(0, hz, W, H - hz);
-            x.save();
-            x.strokeStyle = PINK;
-            x.shadowColor = PINK;
-            x.shadowBlur = 10;
-            x.lineWidth = 2;
-            x.beginPath();
-            x.moveTo(0, hz);
-            x.lineTo(W, hz);
-            x.stroke();
-            for (let i = 1; i < 14; i++) {
-                const yy = hz + Math.pow(i / 13, 2.2) * (H - hz);
-                x.globalAlpha = .4 + .6 * i / 13;
-                x.beginPath();
-                x.moveTo(0, yy);
-                x.lineTo(W, yy);
-                x.stroke()
-            }
-            x.globalAlpha = .9;
-            for (let i = -12; i <= 12; i++) {
-                x.beginPath();
-                x.moveTo(W / 2 + i * 16, hz);
-                x.lineTo(W / 2 + i * 130, H);
-                x.stroke()
-            }
-            x.restore();
-            const nm = c.name.toUpperCase(),
-                nf = fitName(x, nm, OR, 58, 20, W - 80 - (c.cost ? costSyms(c.cost).length * 44 : 0));
-            x.save();
-            x.translate(42, 74);
-            x.transform(1, 0, -.18, 1, 0, 0);
-            x.font = OR(nf);
-            x.textAlign = 'left';
-            x.textBaseline = 'alphabetic';
-            const cg = x.createLinearGradient(0, -nf, 0, 6);
-            cg.addColorStop(0, '#f2fbff');
-            cg.addColorStop(.48, '#7fd6ff');
-            cg.addColorStop(.5, '#2a1a4a');
-            cg.addColorStop(.62, '#ff9de0');
-            cg.addColorStop(1, '#fff0fb');
-            x.shadowColor = PINK;
-            x.shadowBlur = 18;
-            x.lineWidth = 3;
-            x.strokeStyle = PINK;
-            x.strokeText(nm, 0, 0);
-            x.shadowBlur = 0;
-            x.fillStyle = cg;
-            x.fillText(nm, 0, 0);
-            x.restore();
-            const syms = costSyms(c.cost);
-            x.save();
-            x.shadowColor = CYAN;
-            x.shadowBlur = 12;
-            syms.forEach((sy, i) => {
-                const cx = W - 40 - (syms.length - 1 - i) * 42,
-                    cy = 56;
-                x.strokeStyle = CYAN;
-                x.lineWidth = 2.5;
-                x.fillStyle = 'rgba(10,4,30,.7)';
-                x.beginPath();
-                x.arc(cx, cy, 17, 0, 7);
-                x.fill();
-                x.stroke();
-                x.fillStyle = CYAN;
-                x.font = OR(15);
-                x.textAlign = 'center';
-                x.textBaseline = 'middle';
-                x.fillText(sy, cx, cy + 1)
-            });
-            x.restore();
-            if (c.type) {
-                ls(x, '3px');
-                x.font = EX(18);
-                x.fillStyle = CYAN;
-                x.textAlign = 'left';
-                x.textBaseline = 'alphabetic';
-                x.fillText(c.type.toUpperCase(), 44, 104);
-                ls(x, '0px')
-            }
-            const paras = mkParas(c, EX, EXI, '#f5ecff', '#ffb3e0'),
-                pw = W - 70 - (c.pt ? 96 : 0);
-            const T = fitText(x, paras, pw - 36, H - hz - 70, 27, 13, 1.22);
-            const ph = T.th + 34,
-                px = 35,
-                py = H - 36 - ph;
-            x.save();
-            x.fillStyle = 'rgba(12,4,30,.82)';
-            x.shadowColor = CYAN;
-            x.shadowBlur = 16;
-            x.strokeStyle = CYAN;
-            x.lineWidth = 2;
-            x.beginPath();
-            x.roundRect ? x.roundRect(px, py, pw, ph, 10) : x.rect(px, py, pw, ph);
-            x.fill();
-            x.stroke();
-            x.restore();
-            x.textBaseline = 'alphabetic';
-            drawFit(x, T, 0, py + 17, 1.22, '#f5ecff', 'left', px + 18);
-            if (c.pt) {
-                x.save();
-                x.font = OR(28);
-                const bw = 86,
-                    bx = W - 35 - bw,
-                    byy = H - 36 - 60;
-                x.shadowColor = PINK;
-                x.shadowBlur = 16;
-                x.strokeStyle = PINK;
-                x.lineWidth = 3;
-                x.fillStyle = 'rgba(12,4,30,.85)';
-                x.fillRect(bx, byy, bw, 60);
-                x.strokeRect(bx, byy, bw, 60);
-                x.fillStyle = '#fff';
-                x.textAlign = 'center';
-                x.textBaseline = 'middle';
-                x.fillText(c.pt, bx + bw / 2, byy + 32);
-                x.restore()
-            }
-            if (st.mark) {
-                x.font = EX(12);
-                x.fillStyle = '#b98ad8';
-                x.textAlign = 'center';
-                x.textBaseline = 'alphabetic';
-                x.fillText('PROXY — NOT FOR SALE', W / 2, H - 14)
-            }
-            if (st.border) {
-                x.fillStyle = '#111';
-                x.beginPath();
-                x.rect(0, 0, W, H);
-                x.rect(24, 24, W - 48, H - 48);
-                x.fill('evenodd')
-            }
-        }
-
         const PICO = ['#000000', '#1d2b53', '#7e2553', '#008751', '#ab5236', '#5f574f', '#c2c3c7', '#fff1e8', '#ff004d', '#ffa300', '#ffec27', '#00e436', '#29adff', '#83769c', '#ff77a8', '#ffccaa'].map(hex);
         /* ---------- batch 3: brutalism, chinoiserie, sketch, filigree, rubber hose ---------- */
         const lum = h => {
@@ -3625,160 +3114,6 @@
             if (ln)
                 out.push(ln);
             return out
-        }
-
-        function renderBrutal(x, r, c, s) {
-            const v = r.pick([{
-                bg: '#f4f4f0',
-                ink: '#0a0a0a',
-                acc: '#ff2d1a'
-            }, {
-                bg: '#cfcfca',
-                ink: '#0a0a0a',
-                acc: '#0000ee'
-            }, {
-                bg: '#0a0a0a',
-                ink: '#f4f4f0',
-                acc: '#d4ff00'
-            }, {
-                bg: '#f4f4f0',
-                ink: '#0a0a0a',
-                acc: '#0a0a0a'
-            }, {
-                bg: '#e9e4d8',
-                ink: '#111',
-                acc: '#ff5c00'
-            }]);
-            const SM = f => `400 ${f}px "Space Mono",monospace`,
-                SB = f => `700 ${f}px "Space Mono",monospace`,
-                AB = f => `400 ${f}px "Archivo Black",sans-serif`;
-            x.fillStyle = v.bg;
-            x.fillRect(0, 0, W, H);
-            const m = 22,
-                iw = W - 2 * m;
-            x.strokeStyle = v.ink;
-            x.fillStyle = v.ink;
-            x.lineWidth = 4;
-            x.strokeRect(m, m, iw, H - 2 * m);
-            x.textBaseline = 'middle';
-            x.textAlign = 'left';
-            x.font = SM(15);
-            x.fillText(`#${String(c.idx || 1).padStart(4, '0')} / PROXY`, m + 12, m + 19);
-            const cost = costSyms(c.cost).join('');
-            if (cost) {
-                x.font = SB(15);
-                x.textAlign = 'right';
-                x.fillText('COST: ' + cost, W - m - 12, m + 19)
-            }
-            let y = m + 38;
-            x.fillRect(m, y, iw, 4);
-            y += 4;
-            const nm = c.name.toUpperCase();
-            let lines = [nm],
-                fs = fitName(x, nm, AB, 92, 20, iw - 24);
-            if (fs < 50 && nm.includes(' ')) {
-                const sp = [...nm.matchAll(/ /g)].map(a => a.index),
-                    mid = sp.reduce((a, b) => Math.abs(b - nm.length / 2) < Math.abs(a - nm.length / 2) ? b : a);
-                lines = [nm.slice(0, mid), nm.slice(mid + 1)];
-                fs = Math.min(fitName(x, lines[0], AB, 76, 20, iw - 24), fitName(x, lines[1], AB, 76, 20, iw - 24))
-            }
-            x.font = AB(fs);
-            x.textAlign = 'left';
-            x.textBaseline = 'alphabetic';
-            lines.forEach((l, i) => x.fillText(l, m + 10, y + fs * .98 + i * fs * .94));
-            y += lines.length * fs * .94 + fs * .18 + 8;
-            if (v.acc !== v.ink && r.p(.5)) {
-                x.fillStyle = v.acc;
-                x.fillRect(m + 12, y - 10, Math.min(iw - 24, x.measureText(lines[0]).width), 8)
-            }
-            x.fillStyle = v.ink;
-            x.fillRect(m, y, iw, 4);
-            y += 4;
-            if (c.type) {
-                x.fillRect(m, y, 92, 40);
-                x.fillStyle = v.bg;
-                x.font = SB(14);
-                x.textBaseline = 'middle';
-                x.fillText('TYPE', m + 14, y + 21);
-                x.fillStyle = v.ink;
-                const tf = fitName(x, c.type.toUpperCase(), SM, 17, 10, iw - 112);
-                x.font = SM(tf);
-                x.fillText(c.type.toUpperCase(), m + 104, y + 21);
-                y += 40;
-                x.fillRect(m, y, iw, 4);
-                y += 4
-            }
-            const paras = [];
-            if (c.text)
-                gtext(c.text).split('\n').forEach(t => paras.push({
-                    t,
-                    font: SM,
-                    color: v.ink
-                }));
-            if (c.flavor)
-                c.flavor.split('\n').forEach(t => paras.push({
-                    t: '// ' + t,
-                    it: 1,
-                    font: SM,
-                    color: v.ink
-                }));
-            const bottom = H - m - (c.pt ? 78 : 8),
-                T = fitText(x, paras, iw - 30 - (c.pt ? 0 : 0), 300, 24, 11, 1.3);
-            const tb = T.th + 46,
-                ty = bottom - tb,
-                ah = Math.max(180, ty - y - 14);
-            drawArt(x, r, {
-                x: m + 14,
-                y: y + 12,
-                w: iw - 28,
-                h: ah - 10,
-                rot: 0,
-                shape: 'none'
-            }, c, s, {
-                meth: r.pick(['thresh', 'bayer']),
-                ink: '#0a0a0a'
-            });
-            x.strokeStyle = v.ink;
-            x.lineWidth = 4;
-            x.strokeRect(m + 14, y + 12, iw - 28, ah - 10);
-            x.strokeRect(m + 14, ty, iw - 28, tb - 10);
-            x.fillStyle = v.ink;
-            x.fillRect(m + 14, ty, 80, 26);
-            x.fillStyle = v.bg;
-            x.font = SB(13);
-            x.textBaseline = 'middle';
-            x.fillText('TEXT', m + 26, ty + 14);
-            x.textBaseline = 'alphabetic';
-            drawFit(x, T, 0, ty + 28, 1.3, v.ink, 'left', m + 28);
-            if (c.pt) {
-                const pw = Math.max(150, c.pt.length * 34 + 60);
-                x.fillStyle = v.acc;
-                x.fillRect(W - m - pw, H - m - 70, pw, 70);
-                x.fillStyle = lum(v.acc) > .55 ? '#0a0a0a' : '#f4f4f0';
-                x.font = AB(44);
-                x.textAlign = 'center';
-                x.textBaseline = 'middle';
-                x.fillText(c.pt, W - m - pw / 2, H - m - 33);
-                x.fillStyle = v.ink;
-                x.textAlign = 'left';
-                x.font = SB(14);
-                x.fillText('P/T', m + 14, H - m - 34);
-                x.fillRect(m, H - m - 74, iw, 4)
-            }
-            if (st.mark) {
-                x.font = SM(11);
-                x.fillStyle = v.ink;
-                x.textAlign = 'left';
-                x.textBaseline = 'alphabetic';
-                x.fillText('NOT FOR SALE', m + 14, H - m - (c.pt ? 14 : -14))
-            }
-            if (st.border) {
-                x.fillStyle = '#111';
-                x.beginPath();
-                x.rect(0, 0, W, H);
-                x.rect(24, 24, W - 48, H - 48);
-                x.fill('evenodd')
-            }
         }
 
         function renderChino(x, r, c, s) {
@@ -3996,13 +3331,1502 @@
             q.putImageData(im, 0, 0);
             return o
         }
+        const GBP = ['#0f380f', '#306230', '#8bac0f', '#9bbc0f'].map(hex);
+        function pixelate(src, aw, ah, pal) {
+            pal = pal || PICO;
+            const sw = Math.max(16, Math.round(aw / 7)),
+                sh = Math.max(16, Math.round(ah / 7)),
+                sm = mk(sw, sh),
+                q = sm.getContext('2d');
+            q.filter = 'contrast(1.3) saturate(1.4)';
+            q.drawImage(src, 0, 0, sw, sh);
+            q.filter = 'none';
+            const im = q.getImageData(0, 0, sw, sh),
+                d = im.data,
+                gbm = pal === GBP;
+            for (let y = 0; y < sh; y++)
+                for (let xx = 0; xx < sw; xx++) {
+                    const i = (y * sw + xx) * 4,
+                        o = (BY[(y % 4) * 4 + xx % 4] / 16 - .5) * 44;
+                    let best = 0,
+                        bd = 1e9;
+                    if (gbm) {
+                        const L = d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11 + o;
+                        best = Math.max(0, Math.min(3, Math.floor(L / 64)))
+                    }
+                    else
+                        for (let k = 0; k < pal.length; k++) {
+                            const P = pal[k],
+                                dr = d[i] + o - P[0],
+                                dg = d[i + 1] + o - P[1],
+                                db = d[i + 2] + o - P[2],
+                                dd = dr * dr * .3 + dg * dg * .59 + db * db * .11;
+                            if (dd < bd) {
+                                bd = dd;
+                                best = k
+                            }
+                        }
+                    d[i] = pal[best][0];
+                    d[i + 1] = pal[best][1];
+                    d[i + 2] = pal[best][2]
+                }
+            q.putImageData(im, 0, 0);
+            return sm
+        }
+        function rrect(x, X, Y, w, h, rad) {
+            x.beginPath();
+            if (x.roundRect)
+                x.roundRect(X, Y, w, h, rad);
+            else
+                x.rect(X, Y, w, h)
+        }
+        function bord(x) {
+            if (st.border) {
+                x.fillStyle = '#111';
+                x.beginPath();
+                x.rect(0, 0, W, H);
+                x.rect(24, 24, W - 48, H - 48);
+                x.fill('evenodd')
+            }
+        }
+
+        function renderDeco(x, r, c, s) {
+            const p = r.pick([{
+                bg: '#121417',
+                g: '#c9a44c',
+                c: '#efe6cf',
+                a: '#2c5d63'
+            }, {
+                bg: '#0f2a2e',
+                g: '#d4af5a',
+                c: '#f3ead4',
+                a: '#9c2f2f'
+            }, {
+                bg: '#1b1530',
+                g: '#c9a44c',
+                c: '#efe6cf',
+                a: '#3a7d6b'
+            }, {
+                bg: '#0e2a1f',
+                g: '#c9a44c',
+                c: '#efe6cf',
+                a: '#7a1f2b'
+            }, {
+                bg: '#111214',
+                g: '#c8ccd2',
+                c: '#f2f2f2',
+                a: '#3d5a80'
+            }, {
+                bg: '#2a0f14',
+                g: '#d8b46a',
+                c: '#f3e6d0',
+                a: '#1f4f5a'
+            }]);
+            const D = f => `400 ${f}px "Limelight",serif`,
+                J = f => `400 ${f}px "Josefin Sans",sans-serif`,
+                JB = f => `700 ${f}px "Josefin Sans",sans-serif`,
+                JI = f => `italic 300 ${f}px "Josefin Sans",sans-serif`;
+            const nameAt = r.pick(['top', 'top', 'mid']),
+                shape = r.pick(['zig', 'arch', 'oct']),
+                rays = r.pick(['burst', 'fan', 'lines']),
+                frame = r.pick(['step', 'double']);
+            x.fillStyle = p.bg;
+            x.fillRect(0, 0, W, H);
+            if (rays === 'lines') {
+                x.save();
+                x.globalAlpha = .13;
+                x.strokeStyle = p.g;
+                x.lineWidth = 1;
+                for (let X = 36; X < W - 30; X += 13) {
+                    x.beginPath();
+                    x.moveTo(X, 30);
+                    x.lineTo(X, H - 30);
+                    x.stroke()
+                }
+                x.restore()
+            }
+            if (rays === 'fan') {
+                x.save();
+                x.globalAlpha = .1;
+                x.fillStyle = p.g;
+                for (let i = 0; i < 18; i += 2) {
+                    const a0 = Math.PI + i / 18 * Math.PI,
+                        a1 = Math.PI + (i + 1) / 18 * Math.PI;
+                    x.beginPath();
+                    x.moveTo(W / 2, H - 30);
+                    x.arc(W / 2, H - 30, 360, a0, a1);
+                    x.closePath();
+                    x.fill()
+                }
+                x.restore()
+            }
+            const step = (i, st2) => {
+                x.beginPath();
+                x.moveTo(i + st2 * 2, i);
+                x.lineTo(W - i - st2 * 2, i);
+                x.lineTo(W - i - st2 * 2, i + st2);
+                x.lineTo(W - i - st2, i + st2);
+                x.lineTo(W - i - st2, i + st2 * 2);
+                x.lineTo(W - i, i + st2 * 2);
+                x.lineTo(W - i, H - i - st2 * 2);
+                x.lineTo(W - i - st2, H - i - st2 * 2);
+                x.lineTo(W - i - st2, H - i - st2);
+                x.lineTo(W - i - st2 * 2, H - i - st2);
+                x.lineTo(W - i - st2 * 2, H - i);
+                x.lineTo(i + st2 * 2, H - i);
+                x.lineTo(i + st2 * 2, H - i - st2);
+                x.lineTo(i + st2, H - i - st2);
+                x.lineTo(i + st2, H - i - st2 * 2);
+                x.lineTo(i, H - i - st2 * 2);
+                x.lineTo(i, i + st2 * 2);
+                x.lineTo(i + st2, i + st2 * 2);
+                x.lineTo(i + st2, i + st2);
+                x.lineTo(i + st2 * 2, i + st2);
+                x.closePath()
+            };
+            x.strokeStyle = p.g;
+            if (frame === 'step') {
+                x.lineWidth = 3.5;
+                step(16, 12);
+                x.stroke();
+                x.lineWidth = 1.2;
+                step(28, 10);
+                x.stroke()
+            }
+            else {
+                x.lineWidth = 3.5;
+                x.strokeRect(16, 16, W - 32, H - 32);
+                x.lineWidth = 1.2;
+                x.strokeRect(27, 27, W - 54, H - 54);
+                [[30, 30, 1, 1], [W - 30, 30, -1, 1], [30, H - 30, 1, -1], [W - 30, H - 30, -1, -1]].forEach(([a, b, sx, sy]) => {
+                    for (let k = 1; k < 4; k++) {
+                        x.beginPath();
+                        x.moveTo(a + sx * k * 9, b);
+                        x.lineTo(a + sx * k * 9, b + sy * k * 9);
+                        x.lineTo(a, b + sy * k * 9);
+                        x.stroke()
+                    }
+                })
+            }
+            const cost = costSyms(c.cost).join('');
+            x.textAlign = 'center';
+            x.textBaseline = 'middle';
+            if (cost) {
+                x.font = JB(24);
+                const cw = Math.max(54, x.measureText(cost).width + 40);
+                x.fillStyle = p.g;
+                x.beginPath();
+                x.moveTo(W / 2 - cw / 2, 58);
+                x.lineTo(W / 2 - cw / 2 + 18, 40);
+                x.lineTo(W / 2 + cw / 2 - 18, 40);
+                x.lineTo(W / 2 + cw / 2, 58);
+                x.lineTo(W / 2 + cw / 2 - 18, 76);
+                x.lineTo(W / 2 - cw / 2 + 18, 76);
+                x.closePath();
+                x.fill();
+                x.fillStyle = p.bg;
+                x.fillText(cost, W / 2, 60)
+            }
+            const nm = c.name.toUpperCase();
+            ls(x, '3px');
+            const nf = fitName(x, nm, D, 50, 20, W - 130);
+            ls(x, '0px');
+            const drawName = y => {
+                ls(x, '3px');
+                x.font = D(nf);
+                x.fillStyle = p.g;
+                x.textAlign = 'center';
+                x.textBaseline = 'middle';
+                x.fillText(nm, W / 2, y);
+                ls(x, '0px')
+            };
+            let ay;
+            if (nameAt === 'top') {
+                drawName(cost ? 112 : 96);
+                ay = cost ? 148 : 132
+            } else
+                ay = cost ? 96 : 56;
+            const ax = 78,
+                aw = W - 156,
+                paras = mkParas(c, J, JI, p.c, p.g),
+                extra = nameAt === 'mid' ? nf + 70 : 64,
+                bottom = H - (c.pt ? 112 : 70);
+            const T = fitText(x, paras, W - 150, bottom - (ay + 240 + extra), 26, 13, 1.2),
+                ah = Math.max(220, bottom - T.th - ay - extra);
+            if (rays === 'burst') {
+                x.save();
+                x.strokeStyle = p.g;
+                x.globalAlpha = .35;
+                x.lineWidth = 1.2;
+                for (let i = 0; i <= 26; i++) {
+                    const a = Math.PI + i / 26 * Math.PI;
+                    x.beginPath();
+                    x.moveTo(W / 2, ay + ah);
+                    x.lineTo(W / 2 + Math.cos(a) * 700, ay + ah + Math.sin(a) * 700);
+                    x.stroke()
+                }
+                x.restore()
+            }
+            const s1 = 16,
+                path = o => {
+                    x.beginPath();
+                    if (shape === 'zig') {
+                        x.moveTo(ax - o, ay + ah + o);
+                        x.lineTo(ax - o, ay + s1 * 3 - o);
+                        x.lineTo(ax + s1 - o, ay + s1 * 3 - o);
+                        x.lineTo(ax + s1 - o, ay + s1 * 2 - o);
+                        x.lineTo(ax + s1 * 2 - o, ay + s1 * 2 - o);
+                        x.lineTo(ax + s1 * 2 - o, ay + s1 - o);
+                        x.lineTo(ax + s1 * 3 - o, ay + s1 - o);
+                        x.lineTo(ax + s1 * 3 - o, ay - o);
+                        x.lineTo(ax + aw - s1 * 3 + o, ay - o);
+                        x.lineTo(ax + aw - s1 * 3 + o, ay + s1 - o);
+                        x.lineTo(ax + aw - s1 * 2 + o, ay + s1 - o);
+                        x.lineTo(ax + aw - s1 * 2 + o, ay + s1 * 2 - o);
+                        x.lineTo(ax + aw - s1 + o, ay + s1 * 2 - o);
+                        x.lineTo(ax + aw - s1 + o, ay + s1 * 3 - o);
+                        x.lineTo(ax + aw + o, ay + s1 * 3 - o);
+                        x.lineTo(ax + aw + o, ay + ah + o);
+                        x.closePath()
+                    }
+                    else if (shape === 'arch') {
+                        const rad = Math.min(aw / 2, ah * .55) + o;
+                        x.moveTo(ax - o, ay + ah + o);
+                        x.lineTo(ax - o, ay + rad);
+                        x.arc(ax + aw / 2, ay + rad, rad, Math.PI, 0, false);
+                        x.lineTo(ax + aw + o, ay + ah + o);
+                        x.closePath();
+                        if (rad < aw / 2 + o) {
+                            x.beginPath();
+                            x.moveTo(ax - o, ay + ah + o);
+                            x.lineTo(ax - o, ay + rad - o);
+                            x.quadraticCurveTo(ax - o, ay - o, ax + aw / 2, ay - o);
+                            x.quadraticCurveTo(ax + aw + o, ay - o, ax + aw + o, ay + rad - o);
+                            x.lineTo(ax + aw + o, ay + ah + o);
+                            x.closePath()
+                        }
+                    }
+                    else {
+                        const k = 34;
+                        x.moveTo(ax + k - o, ay - o);
+                        x.lineTo(ax + aw - k + o, ay - o);
+                        x.lineTo(ax + aw + o, ay + k - o);
+                        x.lineTo(ax + aw + o, ay + ah - k + o);
+                        x.lineTo(ax + aw - k + o, ay + ah + o);
+                        x.lineTo(ax + k - o, ay + ah + o);
+                        x.lineTo(ax - o, ay + ah - k + o);
+                        x.lineTo(ax - o, ay + k - o);
+                        x.closePath()
+                    }
+                };
+            x.fillStyle = p.bg;
+            path(8);
+            x.fill();
+            x.save();
+            path(0);
+            x.clip();
+            placeArt(x, c, s, {
+                x: ax,
+                y: ay,
+                w: aw,
+                h: ah
+            }, src => gmap(src, [p.bg, p.a, p.g, p.c]));
+            x.restore();
+            x.strokeStyle = p.g;
+            x.lineWidth = 3;
+            path(0);
+            x.stroke();
+            x.lineWidth = 1;
+            path(8);
+            x.stroke();
+            let y = ay + ah + 34;
+            if (nameAt === 'mid') {
+                drawName(ay + ah + nf / 2 + 26);
+                y += nf + 12
+            }
+            x.strokeStyle = p.g;
+            x.lineWidth = 1.5;
+            x.beginPath();
+            x.moveTo(70, y);
+            x.lineTo(W / 2 - 20, y);
+            x.moveTo(W / 2 + 20, y);
+            x.lineTo(W - 70, y);
+            x.stroke();
+            x.fillStyle = p.g;
+            x.beginPath();
+            x.moveTo(W / 2, y - 9);
+            x.lineTo(W / 2 + 10, y);
+            x.lineTo(W / 2, y + 9);
+            x.lineTo(W / 2 - 10, y);
+            x.closePath();
+            x.fill();
+            if (c.type) {
+                ls(x, '2px');
+                x.font = JB(17);
+                x.fillStyle = p.g;
+                x.textAlign = 'center';
+                x.textBaseline = 'middle';
+                x.fillText(c.type.toUpperCase(), W / 2, y + 24);
+                ls(x, '0px')
+            }
+            x.textBaseline = 'alphabetic';
+            drawFit(x, T, W / 2, y + 40, 1.2, p.c, 'center');
+            if (c.pt) {
+                x.font = D(34);
+                const pw = x.measureText(c.pt).width + 46,
+                    py = H - 100;
+                x.fillStyle = p.g;
+                x.beginPath();
+                x.moveTo(W / 2 - pw / 2, py + 20);
+                x.lineTo(W / 2 - pw / 2 + 14, py);
+                x.lineTo(W / 2 + pw / 2 - 14, py);
+                x.lineTo(W / 2 + pw / 2, py + 20);
+                x.lineTo(W / 2 + pw / 2 - 14, py + 40);
+                x.lineTo(W / 2 - pw / 2 + 14, py + 40);
+                x.closePath();
+                x.fill();
+                x.fillStyle = p.bg;
+                x.textAlign = 'center';
+                x.textBaseline = 'middle';
+                x.fillText(c.pt, W / 2, py + 22)
+            }
+            if (st.mark) {
+                x.font = J(12);
+                x.fillStyle = p.g;
+                x.textAlign = 'center';
+                x.textBaseline = 'alphabetic';
+                x.fillText('PROXY — NOT FOR SALE', W / 2, H - 40)
+            }
+            bord(x)
+        }
+
+        function renderNouveau(x, r, c, s) {
+            const p = r.pick([{
+                bg: '#efe3c8',
+                f: '#5f7044',
+                a: '#b5603b',
+                g: '#c9a24a',
+                ink: '#3a2b1d',
+                hl: '#e6d3a8'
+            }, {
+                bg: '#eadfd0',
+                f: '#45606b',
+                a: '#a8475a',
+                g: '#c49a4a',
+                ink: '#2e2620',
+                hl: '#dcccb5'
+            }, {
+                bg: '#efe6d2',
+                f: '#7a5a3a',
+                a: '#3f6f6a',
+                g: '#c9a24a',
+                ink: '#33261a',
+                hl: '#e3d2ae'
+            }, {
+                bg: '#f1e2dc',
+                f: '#7d4e57',
+                a: '#3f6f6a',
+                g: '#c9a24a',
+                ink: '#33221f',
+                hl: '#ead0c6'
+            }, {
+                bg: '#e9efe6',
+                f: '#1f5c5c',
+                a: '#8a3b6b',
+                g: '#c9a24a',
+                ink: '#1f2a2a',
+                hl: '#d3e2d6'
+            }]);
+            const CZ = f => `700 ${f}px "Cinzel Decorative",serif`,
+                CG = f => `500 ${f}px "Cormorant Garamond",serif`,
+                CGI = f => `italic 500 ${f}px "Cormorant Garamond",serif`;
+            const top = r.p(.4),
+                shape = r.pick(['arch', 'circle', 'tomb']),
+                deco = r.pick(['vines', 'mosaic']),
+                halo = shape !== 'tomb' || r.p(.3);
+            x.fillStyle = p.bg;
+            x.fillRect(0, 0, W, H);
+            x.strokeStyle = p.f;
+            x.lineWidth = 4;
+            rrect(x, 16, 16, W - 32, H - 32, 26);
+            x.stroke();
+            x.lineWidth = 1.5;
+            rrect(x, 28, 28, W - 56, H - 56, 18);
+            x.stroke();
+            if (deco === 'vines') {
+                const vine = (sx) => {
+                    const X = v => sx > 0 ? v : W - v;
+                    x.strokeStyle = p.f;
+                    x.lineWidth = 3;
+                    x.beginPath();
+                    x.moveTo(X(44), H - 56);
+                    x.bezierCurveTo(X(10), H * .62, X(96), H * .5, X(52), H * .34);
+                    x.bezierCurveTo(X(26), H * .24, X(70), H * .14, X(96), H * .12);
+                    x.stroke();
+                    x.beginPath();
+                    x.arc(X(104), H * .12 + 8, 10, Math.PI * 1.2, Math.PI * 3.1);
+                    x.stroke();
+                    [[.7, -1], [.58, 1], [.45, -1], [.32, 1], [.22, -1]].forEach(([t, sd], i) => {
+                        const yy = H * t,
+                            xx = X(40 + Math.sin(t * 12) * 16);
+                        x.fillStyle = i % 2 ? p.f : p.a;
+                        x.beginPath();
+                        x.ellipse(xx + sd * 14 * (sx > 0 ? 1 : -1), yy, 13, 6, sd * .7 * (sx > 0 ? 1 : -1), 0, 7);
+                        x.fill()
+                    })
+                };
+                vine(1);
+                vine(-1)
+            }
+            else {
+                [38, W - 62].forEach(X => {
+                    x.fillStyle = p.hl;
+                    x.fillRect(X, 60, 24, H - 120);
+                    x.strokeStyle = p.f;
+                    x.lineWidth = 1.5;
+                    x.strokeRect(X, 60, 24, H - 120);
+                    for (let Y = 74, i = 0; Y < H - 70; Y += 26, i++) {
+                        x.fillStyle = i % 3 === 0 ? p.a : i % 3 === 1 ? p.g : p.f;
+                        x.beginPath();
+                        x.arc(X + 12, Y, 6.5, 0, 7);
+                        x.fill()
+                    }
+                })
+            }
+            const cost = costSyms(c.cost).join('');
+            x.textAlign = 'center';
+            x.textBaseline = 'middle';
+            const medal = (X, Y) => {
+                x.font = CZ(22);
+                const cr = Math.max(30, x.measureText(cost).width / 2 + 16);
+                x.fillStyle = p.g;
+                x.beginPath();
+                x.arc(X, Y, cr, 0, 7);
+                x.fill();
+                x.strokeStyle = p.f;
+                x.lineWidth = 3;
+                x.stroke();
+                x.fillStyle = p.ink;
+                x.fillText(cost, X, Y + 2)
+            };
+            const bh = 66,
+                bw = W - (deco === 'mosaic' ? 150 : 110),
+                banner = by => {
+                    x.fillStyle = p.f;
+                    x.beginPath();
+                    x.moveTo(W / 2 - bw / 2, by);
+                    x.lineTo(W / 2 + bw / 2, by);
+                    x.quadraticCurveTo(W / 2 + bw / 2 + 26, by + bh / 2, W / 2 + bw / 2, by + bh);
+                    x.lineTo(W / 2 - bw / 2, by + bh);
+                    x.quadraticCurveTo(W / 2 - bw / 2 - 26, by + bh / 2, W / 2 - bw / 2, by);
+                    x.fill();
+                    x.strokeStyle = p.g;
+                    x.lineWidth = 2;
+                    x.stroke();
+                    const nf = fitName(x, c.name, CZ, 36, 16, bw - 40 - (top && cost ? 60 : 0));
+                    x.font = CZ(nf);
+                    x.fillStyle = p.bg;
+                    x.textAlign = 'center';
+                    x.textBaseline = 'middle';
+                    x.fillText(c.name, W / 2 - (top && cost ? 28 : 0), by + bh / 2 + 2)
+                };
+            let ay;
+            if (top) {
+                banner(44);
+                if (cost)
+                    medal(W / 2 + bw / 2 - 30, 44 + bh / 2);
+                ay = 128
+            } else {
+                if (cost)
+                    medal(W / 2, 62);
+                ay = 96
+            }
+            const AH = top ? 360 : 380;
+            let A;
+            if (shape === 'circle') {
+                const rad = AH / 2;
+                A = {
+                    cx: W / 2,
+                    cy: ay + rad,
+                    rad
+                };
+                A.path = o => {
+                    x.beginPath();
+                    x.arc(A.cx, A.cy, rad + o, 0, 7)
+                };
+                A.box = {
+                    x: W / 2 - rad,
+                    y: ay,
+                    w: rad * 2,
+                    h: rad * 2
+                }
+            }
+            else if (shape === 'arch') {
+                const ax = W / 2 - 190,
+                    aw = 380;
+                A = {
+                    cx: W / 2,
+                    cy: ay + AH * .45
+                };
+                A.path = o => {
+                    x.beginPath();
+                    x.moveTo(ax - o, ay + AH + o);
+                    x.lineTo(ax - o, ay + aw / 2);
+                    x.arc(ax + aw / 2, ay + aw / 2, aw / 2 + o, Math.PI, 0);
+                    x.lineTo(ax + aw + o, ay + AH + o);
+                    x.closePath()
+                };
+                A.box = {
+                    x: ax,
+                    y: ay,
+                    w: aw,
+                    h: AH
+                }
+            }
+            else {
+                const ax = deco === 'mosaic' ? 76 : 62,
+                    aw = W - ax * 2;
+                A = {
+                    cx: W / 2,
+                    cy: ay + AH * .45
+                };
+                A.path = o => {
+                    x.beginPath();
+                    x.moveTo(ax - o, ay + AH + o);
+                    x.lineTo(ax - o, ay + 60);
+                    x.quadraticCurveTo(ax - o, ay - o, ax + 60, ay - o);
+                    x.lineTo(ax + aw - 60, ay - o);
+                    x.quadraticCurveTo(ax + aw + o, ay - o, ax + aw + o, ay + 60);
+                    x.lineTo(ax + aw + o, ay + AH + o);
+                    x.closePath()
+                };
+                A.box = {
+                    x: ax,
+                    y: ay,
+                    w: aw,
+                    h: AH
+                }
+            }
+            if (halo) {
+                const hr = Math.min(250, A.box.w / 2 + 52),
+                    hy = A.box.y + Math.min(A.box.w, A.box.h) / 2;
+                x.fillStyle = p.hl;
+                x.beginPath();
+                x.arc(W / 2, hy, hr, 0, 7);
+                x.fill();
+                x.strokeStyle = p.g;
+                x.lineWidth = 7;
+                x.stroke();
+                x.lineWidth = 1.5;
+                x.strokeStyle = p.f;
+                x.beginPath();
+                x.arc(W / 2, hy, hr - 16, 0, 7);
+                x.stroke();
+                for (let i = 0; i < 48; i++) {
+                    const a = i / 48 * Math.PI * 2;
+                    x.beginPath();
+                    x.moveTo(W / 2 + Math.cos(a) * (hr - 16), hy + Math.sin(a) * (hr - 16));
+                    x.lineTo(W / 2 + Math.cos(a) * (hr - 4), hy + Math.sin(a) * (hr - 4));
+                    x.stroke();
+                    if (i % 2 === 0) {
+                        x.fillStyle = i % 4 ? p.a : p.f;
+                        x.beginPath();
+                        x.arc(W / 2 + Math.cos(a) * (hr - 10), hy + Math.sin(a) * (hr - 10), 2.5, 0, 7);
+                        x.fill()
+                    }
+                }
+            }
+            x.fillStyle = p.bg;
+            A.path(10);
+            x.fill();
+            x.save();
+            A.path(0);
+            x.clip();
+            placeArt(x, c, s, A.box, src => tint(src, p.ink, p.bg, p.hl, '#b89a6a', .6));
+            x.restore();
+            x.strokeStyle = p.f;
+            x.lineWidth = 4;
+            A.path(0);
+            x.stroke();
+            x.lineWidth = 1.5;
+            A.path(10);
+            x.stroke();
+            let y = A.box.y + A.box.h + (shape === 'circle' ? 14 : 8);
+            if (!top) {
+                banner(y);
+                y += bh
+            }
+            y += 22;
+            if (c.type) {
+                x.font = CGI(24);
+                x.fillStyle = p.a;
+                x.textAlign = 'center';
+                x.textBaseline = 'middle';
+                x.fillText(c.type, W / 2, y);
+                y += 18
+            }
+            const pr = c.pt ? 60 : 0,
+                px = deco === 'mosaic' ? 74 : 62,
+                pnl = {
+                    x: px,
+                    y: y,
+                    w: W - px * 2,
+                    h: H - y - 46 - (c.pt ? 18 : 0)
+                },
+                paras = mkParas(c, CG, CGI, p.ink, p.a);
+            x.fillStyle = 'rgba(255,252,240,.55)';
+            x.beginPath();
+            x.moveTo(pnl.x, pnl.y + pnl.h);
+            x.lineTo(pnl.x, pnl.y + 22);
+            x.quadraticCurveTo(pnl.x, pnl.y, pnl.x + 22, pnl.y);
+            x.lineTo(pnl.x + pnl.w - 22, pnl.y);
+            x.quadraticCurveTo(pnl.x + pnl.w, pnl.y, pnl.x + pnl.w, pnl.y + 22);
+            x.lineTo(pnl.x + pnl.w, pnl.y + pnl.h);
+            x.closePath();
+            x.fill();
+            x.strokeStyle = p.f;
+            x.lineWidth = 1.5;
+            x.stroke();
+            x.textBaseline = 'alphabetic';
+            const T = fitText(x, paras, pnl.w - 36 - pr, pnl.h - 20, 29, 13, 1.15);
+            drawFit(x, T, W / 2 - pr / 2, pnl.y + 10 + (pnl.h - 20 - T.th) / 2, 1.15, p.ink, 'center');
+            if (c.pt) {
+                x.font = CZ(24);
+                const cx = pnl.x + pnl.w - 34,
+                    cy = pnl.y + pnl.h - 4;
+                x.fillStyle = p.g;
+                x.beginPath();
+                x.arc(cx, cy, 36, 0, 7);
+                x.fill();
+                x.strokeStyle = p.f;
+                x.lineWidth = 3;
+                x.stroke();
+                x.fillStyle = p.ink;
+                x.textAlign = 'center';
+                x.textBaseline = 'middle';
+                x.fillText(c.pt, cx, cy + 2)
+            }
+            if (st.mark) {
+                x.font = CGI(14);
+                x.fillStyle = p.f;
+                x.textAlign = 'center';
+                x.textBaseline = 'alphabetic';
+                x.fillText('Proxy — not for sale', W / 2, H - 34)
+            }
+            bord(x)
+        }
+
+        function renderSynth(x, r, c, s) {
+            const SV = r.pick([{
+                p: '#ff2fa0',
+                c: '#35e0ff',
+                sky: ['#0d0726', '#3a0f5a', '#a3246f'],
+                sun: ['#2a0a4a', '#c41f7a', '#ff7a5a', '#ffe08a'],
+                floor: '#12051f',
+                glow: '#ff5fa8'
+            }, {
+                p: '#ff8a3d',
+                c: '#3df2ff',
+                sky: ['#020a1f', '#14305e', '#ff7a3d'],
+                sun: ['#1a0f3a', '#ff3d6e', '#ffb13d', '#fff3a0'],
+                floor: '#06091a',
+                glow: '#ff9a4d'
+            }, {
+                p: '#ff9ad5',
+                c: '#7ff0e8',
+                sky: ['#2b1b4a', '#7f5fb0', '#ffb3d9'],
+                sun: ['#5b3d8a', '#ff7fc0', '#ffd3ea', '#fff7fb'],
+                floor: '#241536',
+                glow: '#ffb3dd'
+            }, {
+                p: '#39ff88',
+                c: '#ff3df0',
+                sky: ['#020f0a', '#0b3a2a', '#1f8a5a'],
+                sun: ['#04140d', '#1fb36a', '#9dff6a', '#f2ffcf'],
+                floor: '#03100a',
+                glow: '#59ff9a'
+            }]);
+            const OR = f => `900 ${f}px "Orbitron",sans-serif`,
+                EX = f => `500 ${f}px "Exo 2",sans-serif`,
+                EXI = f => `italic 400 ${f}px "Exo 2",sans-serif`,
+                PINK = SV.p,
+                CYAN = SV.c;
+            const mode = r.pick(['sun', 'sun', 'panel', 'full']),
+                title = r.pick(['chrome', 'chrome', 'neon']),
+                tpos = mode === 'sun' ? 'top' : r.pick(['top', 'horizon']),
+                gridc = r.p(.25) ? CYAN : PINK;
+            const hz = Math.round(mode === 'full' ? r.f(440, 480) : r.f(470, 520)),
+                g = x.createLinearGradient(0, 0, 0, hz);
+            g.addColorStop(0, SV.sky[0]);
+            g.addColorStop(.55, SV.sky[1]);
+            g.addColorStop(1, SV.sky[2]);
+            x.fillStyle = g;
+            x.fillRect(0, 0, W, hz);
+            for (let i = 0; i < 70; i++) {
+                x.fillStyle = `rgba(255,255,255,${r.f(.2, .9)})`;
+                x.fillRect(r.f(0, W), r.f(0, hz * .6), r.f(1, 3), r.f(1, 3))
+            }
+            const stripes = (cx, cy, rad, col) => {
+                x.fillStyle = col;
+                for (let i = 0; i < 7; i++) {
+                    const yy = cy + rad * .05 + i * rad * .14,
+                        hh = 2 + i * 3.2;
+                    x.fillRect(cx - rad, yy, rad * 2, hh)
+                }
+            };
+            if (mode === 'sun') {
+                const sr = r.f(185, 215),
+                    sx = W / 2,
+                    sy = hz - sr * .45;
+                x.save();
+                x.shadowColor = PINK;
+                x.shadowBlur = 60;
+                x.fillStyle = SV.glow;
+                x.beginPath();
+                x.arc(sx, sy, sr, 0, 7);
+                x.fill();
+                x.restore();
+                x.save();
+                x.beginPath();
+                x.arc(sx, sy, sr, 0, 7);
+                x.clip();
+                placeArt(x, c, s, {
+                    x: sx - sr,
+                    y: sy - sr,
+                    w: sr * 2,
+                    h: sr * 2
+                }, src => gmap(src, SV.sun));
+                stripes(sx, sy, sr, SV.sky[1]);
+                x.restore()
+            }
+            else if (mode === 'full') {
+                x.save();
+                x.beginPath();
+                x.rect(0, 0, W, hz);
+                x.clip();
+                placeArt(x, c, s, {
+                    x: 0,
+                    y: 0,
+                    w: W,
+                    h: hz
+                }, src => gmap(src, [SV.sky[0], SV.sky[1], SV.p, SV.sun[3]]));
+                x.fillStyle = 'rgba(0,0,0,.22)';
+                for (let yy = 0; yy < hz; yy += 4)
+                    x.fillRect(0, yy, W, 1.5);
+                const fg = x.createLinearGradient(0, 0, 0, hz);
+                fg.addColorStop(0, 'rgba(0,0,0,.55)');
+                fg.addColorStop(.35, 'rgba(0,0,0,0)');
+                fg.addColorStop(.8, 'rgba(0,0,0,0)');
+                fg.addColorStop(1, SV.sky[2]);
+                x.fillStyle = fg;
+                x.fillRect(0, 0, W, hz);
+                x.restore()
+            }
+            else {
+                const sr = 130,
+                    sy = hz - 50;
+                x.save();
+                x.shadowColor = PINK;
+                x.shadowBlur = 50;
+                const sg = x.createLinearGradient(0, sy - sr, 0, sy + sr);
+                sg.addColorStop(0, SV.sun[3]);
+                sg.addColorStop(1, SV.sun[1]);
+                x.fillStyle = sg;
+                x.beginPath();
+                x.arc(W / 2, sy, sr, 0, 7);
+                x.fill();
+                x.restore();
+                x.save();
+                x.beginPath();
+                x.arc(W / 2, sy, sr, 0, 7);
+                x.clip();
+                stripes(W / 2, sy, sr, SV.sky[1]);
+                x.restore()
+            }
+            x.fillStyle = SV.floor;
+            x.fillRect(0, hz, W, H - hz);
+            x.save();
+            x.strokeStyle = gridc;
+            x.shadowColor = gridc;
+            x.shadowBlur = 10;
+            x.lineWidth = 2;
+            x.beginPath();
+            x.moveTo(0, hz);
+            x.lineTo(W, hz);
+            x.stroke();
+            for (let i = 1; i < 14; i++) {
+                const yy = hz + Math.pow(i / 13, 2.2) * (H - hz);
+                x.globalAlpha = .4 + .6 * i / 13;
+                x.beginPath();
+                x.moveTo(0, yy);
+                x.lineTo(W, yy);
+                x.stroke()
+            }
+            x.globalAlpha = .9;
+            for (let i = -12; i <= 12; i++) {
+                x.beginPath();
+                x.moveTo(W / 2 + i * 16, hz);
+                x.lineTo(W / 2 + i * 130, H);
+                x.stroke()
+            }
+            x.restore();
+            if (mode === 'panel') {
+                const px = 60,
+                    py = 130,
+                    pw = W - 120,
+                    ph = Math.min(300, hz - 180);
+                x.save();
+                x.shadowColor = CYAN;
+                x.shadowBlur = 18;
+                x.fillStyle = '#000';
+                x.fillRect(px - 8, py - 8, pw + 16, ph + 16);
+                x.restore();
+                x.save();
+                x.beginPath();
+                x.rect(px, py, pw, ph);
+                x.clip();
+                placeArt(x, c, s, {
+                    x: px,
+                    y: py,
+                    w: pw,
+                    h: ph
+                }, src => gmap(src, SV.sun));
+                x.fillStyle = 'rgba(0,0,0,.18)';
+                for (let yy = py; yy < py + ph; yy += 4)
+                    x.fillRect(px, yy, pw, 1.5);
+                x.restore();
+                x.strokeStyle = CYAN;
+                x.lineWidth = 3;
+                x.strokeRect(px - 8, py - 8, pw + 16, ph + 16);
+                x.font = EX(16);
+                x.fillStyle = '#fff';
+                x.textAlign = 'left';
+                x.textBaseline = 'alphabetic';
+                x.fillText('PLAY', px + 30, py + 30);
+                x.beginPath();
+                x.moveTo(px + 12, py + 16);
+                x.lineTo(px + 24, py + 24);
+                x.lineTo(px + 12, py + 32);
+                x.closePath();
+                x.fill();
+                x.textAlign = 'right';
+                x.fillText('SP 0:0' + (c.idx || 1) + ':42', px + pw - 12, py + ph - 12)
+            }
+            const nm = c.name.toUpperCase(),
+                nf = fitName(x, nm, OR, 58, 20, W - 80 - (tpos === 'top' && c.cost ? costSyms(c.cost).length * 44 : 0)),
+                ny = tpos === 'top' ? 74 : hz + nf + 14;
+            x.save();
+            x.translate(42, ny);
+            x.transform(1, 0, -.18, 1, 0, 0);
+            x.font = OR(nf);
+            x.textAlign = 'left';
+            x.textBaseline = 'alphabetic';
+            if (title === 'chrome') {
+                const cg = x.createLinearGradient(0, -nf, 0, 6);
+                cg.addColorStop(0, '#f2fbff');
+                cg.addColorStop(.48, '#7fd6ff');
+                cg.addColorStop(.5, '#2a1a4a');
+                cg.addColorStop(.62, '#ff9de0');
+                cg.addColorStop(1, '#fff0fb');
+                x.shadowColor = PINK;
+                x.shadowBlur = 18;
+                x.lineWidth = 3;
+                x.strokeStyle = PINK;
+                x.strokeText(nm, 0, 0);
+                x.shadowBlur = 0;
+                x.fillStyle = cg;
+                x.fillText(nm, 0, 0)
+            }
+            else {
+                x.shadowColor = PINK;
+                x.shadowBlur = 22;
+                x.lineWidth = 3;
+                x.strokeStyle = PINK;
+                x.strokeText(nm, 0, 0);
+                x.shadowBlur = 6;
+                x.lineWidth = 1.2;
+                x.strokeStyle = '#fff';
+                x.strokeText(nm, 0, 0)
+            }
+            x.restore();
+            const syms = costSyms(c.cost),
+                cy = tpos === 'top' ? 56 : 44;
+            x.save();
+            x.shadowColor = CYAN;
+            x.shadowBlur = 12;
+            syms.forEach((sy, i) => {
+                const cx = W - 40 - (syms.length - 1 - i) * 42;
+                x.strokeStyle = CYAN;
+                x.lineWidth = 2.5;
+                x.fillStyle = 'rgba(10,4,30,.7)';
+                x.beginPath();
+                x.arc(cx, cy, 17, 0, 7);
+                x.fill();
+                x.stroke();
+                x.fillStyle = CYAN;
+                x.font = OR(15);
+                x.textAlign = 'center';
+                x.textBaseline = 'middle';
+                x.fillText(sy, cx, cy + 1)
+            });
+            x.restore();
+            if (c.type) {
+                ls(x, '3px');
+                x.font = EX(18);
+                x.fillStyle = CYAN;
+                x.textAlign = 'left';
+                x.textBaseline = 'alphabetic';
+                x.fillText(c.type.toUpperCase(), 44, ny + 30);
+                ls(x, '0px')
+            }
+            const topLim = tpos === 'top' ? hz + 20 : ny + 50,
+                paras = mkParas(c, EX, EXI, '#f5ecff', '#ffb3e0'),
+                pw = W - 70 - (c.pt ? 96 : 0),
+                T = fitText(x, paras, pw - 36, H - 36 - topLim - 34, 27, 13, 1.22),
+                ph = T.th + 34,
+                px = 35,
+                py = H - 36 - ph;
+            x.save();
+            x.fillStyle = 'rgba(12,4,30,.82)';
+            x.shadowColor = CYAN;
+            x.shadowBlur = 16;
+            x.strokeStyle = CYAN;
+            x.lineWidth = 2;
+            rrect(x, px, py, pw, ph, 10);
+            x.fill();
+            x.stroke();
+            x.restore();
+            x.textBaseline = 'alphabetic';
+            drawFit(x, T, 0, py + 17, 1.22, '#f5ecff', 'left', px + 18);
+            if (c.pt) {
+                x.save();
+                x.font = OR(28);
+                const bw = 86,
+                    bx = W - 35 - bw,
+                    byy = H - 36 - 60;
+                x.shadowColor = PINK;
+                x.shadowBlur = 16;
+                x.strokeStyle = PINK;
+                x.lineWidth = 3;
+                x.fillStyle = 'rgba(12,4,30,.85)';
+                x.fillRect(bx, byy, bw, 60);
+                x.strokeRect(bx, byy, bw, 60);
+                x.fillStyle = '#fff';
+                x.textAlign = 'center';
+                x.textBaseline = 'middle';
+                x.fillText(c.pt, bx + bw / 2, byy + 32);
+                x.restore()
+            }
+            if (st.mark) {
+                x.font = EX(12);
+                x.fillStyle = '#b98ad8';
+                x.textAlign = 'center';
+                x.textBaseline = 'alphabetic';
+                x.fillText('PROXY — NOT FOR SALE', W / 2, H - 14)
+            }
+            bord(x)
+        }
+
+        function renderPixel(x, r, c, s) {
+            const PS = f => `400 ${f}px "Press Start 2P",monospace`,
+                VT = f => `400 ${f}px "VT323",monospace`,
+                P = 6,
+                gb = r.p(.3),
+                lay = r.pick(['rpg', 'arcade', 'split']);
+            const K = gb ? {
+                bg: '#306230',
+                box: '#0f380f',
+                edge: '#9bbc0f',
+                name: '#9bbc0f',
+                type: '#8bac0f',
+                typeEdge: '#8bac0f',
+                pt: '#306230',
+                txt: '#9bbc0f',
+                dim: '#8bac0f',
+                stars: ['#8bac0f', '#9bbc0f'],
+                gem: () => '#8bac0f',
+                gemT: '#0f380f',
+                pal: GBP,
+                shadow: '#0f380f'
+            }
+            : {
+                bg: r.pick(['#1d2b53', '#1d2b53', '#7e2553', '#008751', '#5f574f']),
+                box: '#000',
+                edge: '#fff1e8',
+                name: '#ffec27',
+                type: '#29adff',
+                typeEdge: '#29adff',
+                pt: '#ff004d',
+                txt: '#fff1e8',
+                dim: '#c2c3c7',
+                stars: ['#fff1e8', '#c2c3c7', '#83769c'],
+                gem: sy => ({
+                    W: '#fff1e8',
+                    U: '#29adff',
+                    B: '#83769c',
+                    R: '#ff004d',
+                    G: '#00e436'
+                })[sy[0]] || '#c2c3c7',
+                gemT: '#000',
+                pal: PICO,
+                shadow: '#ff004d'
+            };
+            const box = (X, Y, w, h, fill, edge) => {
+                x.fillStyle = edge;
+                x.fillRect(X + P, Y, w - 2 * P, h);
+                x.fillRect(X, Y + P, w, h - 2 * P);
+                x.fillStyle = fill;
+                x.fillRect(X + 2 * P, Y + P, w - 4 * P, h - 2 * P);
+                x.fillRect(X + P, Y + 2 * P, w - 2 * P, h - 4 * P)
+            };
+            const gem = (sy, gx, gy) => {
+                x.fillStyle = K.gem(sy);
+                x.fillRect(gx + P, gy, 36 - 2 * P, 36);
+                x.fillRect(gx, gy + P, 36, 36 - 2 * P);
+                x.fillStyle = K.gemT;
+                x.font = PS(12);
+                x.textAlign = 'center';
+                x.textBaseline = 'middle';
+                x.fillText(sy.slice(0, 2), gx + 18, gy + 19)
+            };
+            const art = (X, Y, w, h) => {
+                box(X, Y, w, h, K.box, K.edge);
+                x.imageSmoothingEnabled = false;
+                placeArt(x, c, s, {
+                    x: X + 2 * P,
+                    y: Y + 2 * P,
+                    w: w - 4 * P,
+                    h: h - 4 * P
+                }, src => pixelate(src, w - 4 * P, h - 4 * P, K.pal));
+                x.imageSmoothingEnabled = true
+            };
+            x.fillStyle = K.bg;
+            x.fillRect(0, 0, W, H);
+            for (let i = 0; i < 50; i++) {
+                x.fillStyle = r.pick(K.stars);
+                x.fillRect(Math.round(r.f(0, W) / P) * P, Math.round(r.f(0, H) / P) * P, P, P)
+            }
+            const m = 18,
+                syms = costSyms(c.cost),
+                NM = c.name.toUpperCase(),
+                paras = mkParas(c, VT, VT, K.txt, K.dim);
+            x.textBaseline = 'middle';
+            const [pw0, tw0] = (c.pt || '').split('/');
+            if (lay === 'arcade') {
+                const words = NM.split(' '),
+                    half = Math.ceil(words.length / 2),
+                    lines = NM.length > 14 && words.length > 1 ? [words.slice(0, half).join(' '), words.slice(half).join(' ')] : [NM];
+                let nf = Math.min(...lines.map(l => fitName(x, l, PS, 40, 10, W - 2 * m - 20)));
+                x.font = PS(nf);
+                x.textAlign = 'center';
+                lines.forEach((l, i) => {
+                    const yy = m + 34 + i * (nf + 14);
+                    x.fillStyle = K.shadow;
+                    x.fillText(l, W / 2 + 5, yy + 5);
+                    x.fillStyle = K.name;
+                    x.fillText(l, W / 2, yy)
+                });
+                let y = m + 34 + (lines.length - 1) * (nf + 14) + nf / 2 + 16;
+                if (syms.length) {
+                    syms.forEach((sy, i) => gem(sy, W / 2 - syms.length * 22 + i * 44 + 2, y));
+                    y += 48
+                }
+                if (c.type) {
+                    x.font = PS(Math.min(13, fitName(x, c.type.toUpperCase(), PS, 13, 7, W - 2 * m - 20)));
+                    x.fillStyle = K.type;
+                    x.textAlign = 'center';
+                    x.textBaseline = 'middle';
+                    x.fillText(c.type.toUpperCase(), W / 2, y + 10);
+                    y += 30
+                }
+                const statH = c.pt ? 40 : 0,
+                    T = fitText(x, paras, W - 2 * m - 48, 280, 36, 18, 1.0, .4),
+                    th = T.th + 44 + statH,
+                    ty = H - m - th;
+                art(m, y, W - 2 * m, ty - y - 10);
+                box(m, ty, W - 2 * m, th, K.box, K.edge);
+                x.textBaseline = 'alphabetic';
+                drawFit(x, T, 0, ty + 18, 1.0, K.txt, 'left', m + 24, .4);
+                if (c.pt) {
+                    x.font = PS(16);
+                    x.textAlign = 'left';
+                    x.textBaseline = 'middle';
+                    x.fillStyle = K.pt === K.bg ? K.name : '#ff004d';
+                    const yy = H - m - 30;
+                    x.fillText('ATK ' + (pw0 || '?'), m + 28, yy);
+                    x.fillStyle = K.type;
+                    x.fillText('DEF ' + (tw0 || '?'), m + 230, yy)
+                }
+            }
+            else if (lay === 'split') {
+                box(m, m, W - 2 * m, 84, K.box, K.edge);
+                const nf = fitName(x, NM, PS, 30, 8, W - 2 * m - 50);
+                x.font = PS(nf);
+                x.fillStyle = K.name;
+                x.textAlign = 'left';
+                x.textBaseline = 'middle';
+                x.fillText(NM, m + 22, m + 44);
+                const T = fitText(x, paras, W - 2 * m - 48, 300, 36, 18, 1.0, .4),
+                    th = T.th + 44,
+                    ty = H - m - th,
+                    top = m + 96,
+                    aw = Math.round((W - 2 * m) * .6),
+                    ah = ty - top - 10;
+                art(m, top, aw, ah);
+                const sx = m + aw + 10,
+                    sw = W - m - sx;
+                box(sx, top, sw, ah, K.box, K.typeEdge);
+                let yy = top + 30;
+                x.textAlign = 'left';
+                x.font = PS(11);
+                x.fillStyle = K.dim;
+                if (syms.length) {
+                    x.fillText('COST', sx + 20, yy);
+                    yy += 22;
+                    syms.slice(0, 6).forEach((sy, i) => gem(sy, sx + 18 + (i % 3) * 42, yy + Math.floor(i / 3) * 42));
+                    yy += Math.ceil(Math.min(6, syms.length) / 3) * 42 + 16
+                }
+                if (c.type) {
+                    x.font = PS(11);
+                    x.fillStyle = K.dim;
+                    x.textAlign = 'left';
+                    x.textBaseline = 'middle';
+                    x.fillText('CLASS', sx + 20, yy);
+                    yy += 24;
+                    const tl = wrapLines(x, c.type.toUpperCase(), PS(11), sw - 40);
+                    x.fillStyle = K.type;
+                    tl.slice(0, 5).forEach(l => {
+                        x.fillText(l, sx + 20, yy);
+                        yy += 20
+                    });
+                    yy += 12
+                }
+                if (c.pt) {
+                    x.font = PS(11);
+                    x.fillStyle = K.dim;
+                    x.fillText('ATK', sx + 20, yy);
+                    x.fillText('DEF', sx + 20, yy + 40);
+                    x.font = PS(22);
+                    x.fillStyle = K.name;
+                    x.fillText(pw0 || '?', sx + 20 + 60, yy);
+                    x.fillText(tw0 || '?', sx + 20 + 60, yy + 40)
+                }
+                box(m, ty, W - 2 * m, th, K.box, K.edge);
+                x.textBaseline = 'alphabetic';
+                drawFit(x, T, 0, ty + 18, 1.0, K.txt, 'left', m + 24, .4)
+            }
+            else {
+                box(m, m, W - 2 * m, 84, K.box, K.edge);
+                const gw = syms.length * 40,
+                    nf = fitName(x, NM, PS, 30, 8, W - 2 * m - 60 - gw);
+                x.font = PS(nf);
+                x.fillStyle = K.name;
+                x.textAlign = 'left';
+                x.textBaseline = 'middle';
+                x.fillText(NM, m + 22, m + 44);
+                syms.forEach((sy, i) => gem(sy, W - m - 22 - (syms.length - i) * 40 + 4, m + 26));
+                const T = fitText(x, paras, W - 2 * m - 48, 300, 36, 18, 1.0, .4),
+                    th = T.th + 44,
+                    ty = H - m - th;
+                let ay = m + 96;
+                if (c.type) {
+                    box(m, ay, W - 2 * m, 52, K.box, K.typeEdge);
+                    const TT = c.type.toUpperCase();
+                    x.font = PS(Math.min(14, fitName(x, TT, PS, 14, 7, W - 2 * m - 40)));
+                    x.fillStyle = K.type;
+                    x.textAlign = 'left';
+                    x.textBaseline = 'middle';
+                    x.fillText(TT, m + 22, ay + 27);
+                    ay += 60
+                }
+                art(m, ay, W - 2 * m, ty - ay - 10);
+                box(m, ty, W - 2 * m, th, K.box, K.edge);
+                x.textBaseline = 'alphabetic';
+                drawFit(x, T, 0, ty + 18, 1.0, K.txt, 'left', m + 24, .4);
+                if (c.pt) {
+                    const pw = Math.max(110, c.pt.length * 24 + 40);
+                    box(W - m - pw, ty - 34, pw, 56, K.pt, K.edge);
+                    x.font = PS(20);
+                    x.fillStyle = K.edge;
+                    x.textAlign = 'center';
+                    x.textBaseline = 'middle';
+                    x.fillText(c.pt, W - m - pw / 2, ty - 5)
+                }
+            }
+            if (st.mark) {
+                x.font = VT(18);
+                x.fillStyle = K.dim;
+                x.textAlign = 'right';
+                x.textBaseline = 'alphabetic';
+                x.fillText('PROXY - NOT FOR SALE', W - m - 14, H - m - 10)
+            }
+            bord(x)
+        }
+
+        function renderBrutal(x, r, c, s) {
+            const v = r.pick([{
+                bg: '#f4f4f0',
+                ink: '#0a0a0a',
+                acc: '#ff2d1a'
+            }, {
+                bg: '#cfcfca',
+                ink: '#0a0a0a',
+                acc: '#0000ee'
+            }, {
+                bg: '#0a0a0a',
+                ink: '#f4f4f0',
+                acc: '#d4ff00'
+            }, {
+                bg: '#f4f4f0',
+                ink: '#0a0a0a',
+                acc: '#0a0a0a'
+            }, {
+                bg: '#e9e4d8',
+                ink: '#111',
+                acc: '#ff5c00'
+            }]);
+            const SM = f => `400 ${f}px "Space Mono",monospace`,
+                SB = f => `700 ${f}px "Space Mono",monospace`,
+                AB = f => `400 ${f}px "Archivo Black",sans-serif`,
+                lay = r.pick(['table', 'table', 'poster', 'overlap']),
+                up = r.p(.75),
+                nm = up ? c.name.toUpperCase() : c.name.toLowerCase();
+            x.fillStyle = v.bg;
+            x.fillRect(0, 0, W, H);
+            const m = 22,
+                iw = W - 2 * m;
+            x.strokeStyle = v.ink;
+            x.fillStyle = v.ink;
+            x.lineWidth = 4;
+            x.strokeRect(m, m, iw, H - 2 * m);
+            const paras = [];
+            if (c.text)
+                gtext(c.text).split('\n').forEach(t => paras.push({
+                    t,
+                    font: SM,
+                    color: v.ink
+                }));
+            if (c.flavor)
+                c.flavor.split('\n').forEach(t => paras.push({
+                    t: '// ' + t,
+                    it: 1,
+                    font: SM,
+                    color: v.ink
+                }));
+            const cost = costSyms(c.cost).join(''),
+                accTxt = lum(v.acc) > .55 ? '#0a0a0a' : '#f4f4f0';
+            const ptBlock = (X, Y, w, h) => {
+                x.fillStyle = v.acc;
+                x.fillRect(X, Y, w, h);
+                x.fillStyle = accTxt;
+                x.font = AB(Math.min(44, h * .62));
+                x.textAlign = 'center';
+                x.textBaseline = 'middle';
+                x.fillText(c.pt, X + w / 2, Y + h / 2 + 2)
+            };
+            const textBox = (X, Y, w, T) => {
+                x.strokeStyle = v.ink;
+                x.lineWidth = 4;
+                x.strokeRect(X, Y, w, T.th + 36);
+                x.fillStyle = v.ink;
+                x.fillRect(X, Y, 80, 26);
+                x.fillStyle = v.bg;
+                x.font = SB(13);
+                x.textAlign = 'left';
+                x.textBaseline = 'middle';
+                x.fillText('TEXT', X + 12, Y + 14);
+                x.textBaseline = 'alphabetic';
+                drawFit(x, T, 0, Y + 28, 1.3, v.ink, 'left', X + 14)
+            };
+            const art = (X, Y, w, h, line) => {
+                drawArt(x, r, {
+                    x: X,
+                    y: Y,
+                    w,
+                    h,
+                    rot: 0,
+                    shape: 'none'
+                }, c, s, {
+                    meth: r.pick(['thresh', 'bayer']),
+                    ink: '#0a0a0a'
+                });
+                if (line) {
+                    x.strokeStyle = v.ink;
+                    x.lineWidth = 4;
+                    x.strokeRect(X, Y, w, h)
+                }
+            };
+            if (lay === 'poster') {
+                const col = 128;
+                x.fillRect(m + col, m, 4, H - 2 * m);
+                x.save();
+                x.translate(m + col - 18, H - m - 20);
+                x.rotate(-Math.PI / 2);
+                const nf = fitName(x, nm, AB, 118, 30, H - 2 * m - 40);
+                x.font = AB(nf);
+                x.fillStyle = v.ink;
+                x.textAlign = 'left';
+                x.textBaseline = 'alphabetic';
+                x.fillText(nm, 0, 0);
+                x.restore();
+                const X = m + col + 4,
+                    w = W - m - X;
+                x.font = SB(14);
+                x.textAlign = 'left';
+                x.textBaseline = 'middle';
+                x.fillStyle = v.ink;
+                x.fillText('#' + String(c.idx || 1).padStart(4, '0'), X + 12, m + 19);
+                if (cost) {
+                    x.textAlign = 'right';
+                    x.fillText('COST ' + cost, W - m - 12, m + 19)
+                }
+                x.fillRect(X, m + 38, w, 4);
+                let y = m + 42;
+                if (c.type) {
+                    const tl = wrapLines(x, c.type.toUpperCase(), SM(14), w - 24);
+                    x.font = SM(14);
+                    x.textAlign = 'left';
+                    tl.slice(0, 2).forEach((l, i) => x.fillText(l, X + 12, y + 20 + i * 20));
+                    y += tl.slice(0, 2).length * 20 + 16;
+                    x.fillRect(X, y, w, 4);
+                    y += 4
+                }
+                const T = fitText(x, paras, w - 28, 300, 22, 11, 1.3),
+                    tb = T.th + 36,
+                    ty = H - m - (c.pt ? 74 : 0) - tb - 12;
+                art(X + 12, y + 12, w - 24, ty - y - 24, true);
+                textBox(X + 12, ty, w - 24, T);
+                if (c.pt) {
+                    x.fillStyle = v.ink;
+                    x.fillRect(X, H - m - 74, w, 4);
+                    ptBlock(X + w - 170, H - m - 70, 170, 70)
+                }
+            }
+            else if (lay === 'overlap') {
+                const ah = Math.round(H * r.f(.44, .52));
+                art(m, m, iw, ah, false);
+                x.strokeStyle = v.ink;
+                x.lineWidth = 4;
+                x.strokeRect(m, m, iw, H - 2 * m);
+                const nf = fitName(x, nm, AB, 72, 20, iw - 60),
+                    bh = nf + 30,
+                    by = m + ah - bh * .55;
+                x.fillStyle = v.ink;
+                x.fillRect(m - 6, by, iw + 12, bh);
+                x.fillStyle = v.bg;
+                x.font = AB(nf);
+                x.textAlign = 'left';
+                x.textBaseline = 'middle';
+                x.fillText(nm, m + 20, by + bh / 2 + 2);
+                if (cost) {
+                    x.font = SB(16);
+                    const w = x.measureText(cost).width + 24;
+                    x.fillStyle = v.acc;
+                    x.fillRect(W - m - w - 14, by - 30, w, 30);
+                    x.fillStyle = accTxt;
+                    x.textAlign = 'center';
+                    x.fillText(cost, W - m - w / 2 - 14, by - 14)
+                }
+                let y = by + bh + 8;
+                if (c.type) {
+                    x.fillStyle = v.ink;
+                    x.font = SB(15);
+                    x.textAlign = 'left';
+                    x.textBaseline = 'middle';
+                    x.fillText('→ ' + c.type.toUpperCase(), m + 14, y + 16);
+                    y += 36
+                }
+                const T = fitText(x, paras, iw - 30 - (c.pt ? 150 : 0), H - m - y - 50, 24, 11, 1.3);
+                textBox(m + 14, y, iw - 28 - (c.pt ? 150 : 0), T);
+                if (c.pt)
+                    ptBlock(W - m - 150, H - m - 90, 150, 90)
+            }
+            else {
+                x.textBaseline = 'middle';
+                x.textAlign = 'left';
+                x.font = SM(15);
+                x.fillText(`#${String(c.idx || 1).padStart(4, '0')} / PROXY`, m + 12, m + 19);
+                if (cost) {
+                    x.font = SB(15);
+                    x.textAlign = 'right';
+                    x.fillText('COST: ' + cost, W - m - 12, m + 19)
+                }
+                let y = m + 38;
+                x.fillRect(m, y, iw, 4);
+                y += 4;
+                let lines = [nm],
+                    fs = fitName(x, nm, AB, 92, 20, iw - 24);
+                if (fs < 50 && nm.includes(' ')) {
+                    const sp = [...nm.matchAll(/ /g)].map(a => a.index),
+                        mid = sp.reduce((a, b) => Math.abs(b - nm.length / 2) < Math.abs(a - nm.length / 2) ? b : a);
+                    lines = [nm.slice(0, mid), nm.slice(mid + 1)];
+                    fs = Math.min(fitName(x, lines[0], AB, 76, 20, iw - 24), fitName(x, lines[1], AB, 76, 20, iw - 24))
+                }
+                x.font = AB(fs);
+                x.textAlign = 'left';
+                x.textBaseline = 'alphabetic';
+                lines.forEach((l, i) => x.fillText(l, m + 10, y + fs * .98 + i * fs * .94));
+                y += lines.length * fs * .94 + fs * .18 + 8;
+                if (v.acc !== v.ink && r.p(.5)) {
+                    x.fillStyle = v.acc;
+                    x.fillRect(m + 12, y - 10, Math.min(iw - 24, x.measureText(lines[0]).width), 8)
+                }
+                x.fillStyle = v.ink;
+                x.fillRect(m, y, iw, 4);
+                y += 4;
+                if (c.type) {
+                    x.fillRect(m, y, 92, 40);
+                    x.fillStyle = v.bg;
+                    x.font = SB(14);
+                    x.textBaseline = 'middle';
+                    x.fillText('TYPE', m + 14, y + 21);
+                    x.fillStyle = v.ink;
+                    const tf = fitName(x, c.type.toUpperCase(), SM, 17, 10, iw - 112);
+                    x.font = SM(tf);
+                    x.fillText(c.type.toUpperCase(), m + 104, y + 21);
+                    y += 40;
+                    x.fillRect(m, y, iw, 4);
+                    y += 4
+                }
+                const bottom = H - m - (c.pt ? 78 : 8),
+                    T = fitText(x, paras, iw - 30, 300, 24, 11, 1.3),
+                    tb = T.th + 46,
+                    ty = bottom - tb,
+                    ah = Math.max(180, ty - y - 14);
+                art(m + 14, y + 12, iw - 28, ah - 10, true);
+                textBox(m + 14, ty, iw - 28, T);
+                if (c.pt) {
+                    x.fillStyle = v.ink;
+                    x.fillRect(m, H - m - 74, iw, 4);
+                    x.font = SB(14);
+                    x.textAlign = 'left';
+                    x.textBaseline = 'middle';
+                    x.fillText('P/T', m + 14, H - m - 34);
+                    const pw = Math.max(150, c.pt.length * 34 + 60);
+                    ptBlock(W - m - pw, H - m - 70, pw, 70)
+                }
+            }
+            if (st.mark) {
+                x.font = SM(11);
+                x.fillStyle = v.ink;
+                x.textAlign = 'left';
+                x.textBaseline = 'alphabetic';
+                x.fillText('NOT FOR SALE', m + 14, H - 8)
+            }
+            bord(x)
+        }
+
         function renderSketch(x, r, c, s) {
             const ink = r.pick(['#2a4fa8', '#2b2b2b', '#1d3f8a', '#2b2b2b']),
                 paper = '#fdfcf7',
                 CV = f => `700 ${f}px "Caveat",cursive`,
                 PH = f => `400 ${f}px "Patrick Hand",cursive`;
+            const frame = r.pick(['box', 'box', 'polaroid', 'none']),
+                textBg = r.pick(['none', 'none', 'sticky']),
+                nameFx = r.pick(['under', 'box', 'hilite']),
+                tilt = frame === 'polaroid' ? r.f(-4, 4) : 0;
             const jit = () => r.f(-2.2, 2.2),
-                wl = (pts, lw) => {
+                wl = (pts, lw, col) => {
                     for (let p = 0; p < 2; p++) {
                         x.beginPath();
                         pts.forEach(([a, b], i) => {
@@ -4011,7 +4835,7 @@
                             i ? x.lineTo(X, Y) : x.moveTo(X, Y)
                         });
                         x.lineWidth = lw * (p ? .6 : 1);
-                        x.strokeStyle = ink;
+                        x.strokeStyle = col || ink;
                         x.stroke()
                     }
                 };
@@ -4033,7 +4857,7 @@
             };
             x.fillStyle = paper;
             x.fillRect(0, 0, W, H);
-            const bgk = r.pick(['grid', 'ruled', 'plain']);
+            const bgk = r.pick(['grid', 'ruled', 'plain', 'dots']);
             x.lineWidth = 1;
             if (bgk === 'grid') {
                 x.strokeStyle = 'rgba(60,120,200,.16)';
@@ -4064,20 +4888,47 @@
                 x.lineTo(56, H);
                 x.stroke()
             }
+            else if (bgk === 'dots') {
+                x.fillStyle = 'rgba(60,60,60,.22)';
+                for (let i = 13; i < W; i += 26)
+                    for (let j = 13; j < H; j += 26) {
+                        x.beginPath();
+                        x.arc(i, j, 1.3, 0, 7);
+                        x.fill()
+                    }
+            }
             const m = 34,
                 syms = costSyms(c.cost);
-            x.fillStyle = ink;
             x.textBaseline = 'alphabetic';
             x.textAlign = 'left';
-            const nf = fitName(x, c.name, CV, 70, 26, W - 2 * m - syms.length * 46 - 20);
+            const nf = fitName(x, c.name, CV, 70, 26, W - 2 * m - syms.length * 46 - 30),
+                nb = m + nf * .82;
+            x.font = CV(nf);
+            const nw = x.measureText(c.name).width;
+            if (nameFx === 'hilite') {
+                x.save();
+                x.globalAlpha = .55;
+                x.fillStyle = r.pick(['#ffe94d', '#ff9ecf', '#9df0a0']);
+                x.beginPath();
+                x.moveTo(m - 6, nb - nf * .45);
+                x.lineTo(m + nw + 12, nb - nf * .5);
+                x.lineTo(m + nw + 8, nb + 6);
+                x.lineTo(m - 4, nb + 8);
+                x.closePath();
+                x.fill();
+                x.restore()
+            }
             x.save();
-            x.translate(m + 4, m + nf * .82);
+            x.translate(m + 4, nb);
             x.rotate(r.f(-.03, .02));
             x.font = CV(nf);
+            x.fillStyle = ink;
             x.fillText(c.name, 0, 0);
-            const nw = x.measureText(c.name).width;
             x.restore();
-            wl(seg(m, m + nf * .82 + 12, m + nw + 10, m + nf * .82 + 8), 2.6);
+            if (nameFx === 'under')
+                wl(seg(m, nb + 12, m + nw + 10, nb + 8), 2.6);
+            else if (nameFx === 'box')
+                wrect(m - 8, nb - nf * .78, nw + 26, nf * .95, 2.2);
             syms.forEach((sy, i) => {
                 const X = W - m - 20 - (syms.length - 1 - i) * 44,
                     Y = m + 28;
@@ -4088,11 +4939,12 @@
                 x.textBaseline = 'middle';
                 x.fillText(sy, X, Y + 1)
             });
-            let y = m + nf * .82 + 20;
+            let y = nb + 20;
             x.textAlign = 'left';
             x.textBaseline = 'alphabetic';
             if (c.type) {
                 x.font = PH(24);
+                x.fillStyle = ink;
                 x.fillText('→ ' + c.type, m + 6, y + 26);
                 y += 34
             }
@@ -4101,7 +4953,7 @@
                 gtext(c.text).split('\n').forEach(t => paras.push({
                     t,
                     font: PH,
-                    color: ink
+                    color: '#222'
                 }));
             if (c.flavor)
                 c.flavor.split('\n').forEach(t => paras.push({
@@ -4110,21 +4962,52 @@
                     font: CV,
                     color: '#6b6b6b'
                 }));
-            const bottom = H - m - (c.pt ? 70 : 16),
-                T = fitText(x, paras, W - 2 * m - 24, 300, 30, 15, 1.18);
-            const ty = bottom - T.th - 8,
-                ay = y + 14,
-                ah = Math.max(200, ty - ay - 34),
-                aw = W - 2 * m - r.f(0, 60),
-                ax = m + r.f(0, W - 2 * m - aw);
+            const sticky = textBg === 'sticky',
+                tw = sticky ? W - 2 * m - 60 : W - 2 * m - 24,
+                bottom = H - m - (c.pt ? 70 : 16),
+                T = fitText(x, paras, tw, 300, 30, 15, 1.18),
+                tpad = sticky ? 22 : 0,
+                ty = bottom - T.th - 8 - tpad;
+            const pol = frame === 'polaroid',
+                ay = y + (pol ? 24 : 14),
+                availH = Math.max(200, ty - ay - (pol ? 70 : 34) - tpad),
+                aw = pol ? Math.min(W - 2 * m - 40, availH * 1.1) : W - 2 * m - r.f(0, 60),
+                ax = pol ? (W - aw) / 2 : m + r.f(0, W - 2 * m - aw);
+            x.save();
+            x.translate(ax + aw / 2, ay + availH / 2);
+            x.rotate(tilt * Math.PI / 180);
+            if (pol) {
+                x.fillStyle = 'rgba(0,0,0,.18)';
+                x.fillRect(-aw / 2 - 12, -availH / 2 - 12 + 5, aw + 30, availH + 66);
+                x.fillStyle = '#fff';
+                x.fillRect(-aw / 2 - 16, -availH / 2 - 16, aw + 32, availH + 72);
+                x.strokeStyle = 'rgba(0,0,0,.25)';
+                x.lineWidth = 1;
+                x.strokeRect(-aw / 2 - 16, -availH / 2 - 16, aw + 32, availH + 72)
+            }
             placeArt(x, c, s, {
-                x: ax,
-                y: ay,
+                x: -aw / 2,
+                y: -availH / 2,
                 w: aw,
-                h: ah
+                h: availH
             }, src => sketchArt(src, ink));
-            if (r.p(.75))
-                wrect(ax - 6, ay - 6, aw + 12, ah + 12, 2.6);
+            if (pol) {
+                x.fillStyle = 'rgba(236,226,180,.7)';
+                [[-aw / 2, -availH / 2 - 16, -.5], [aw / 2, -availH / 2 - 16, .5]].forEach(([a, b, rt]) => {
+                    x.save();
+                    x.translate(a, b);
+                    x.rotate(rt);
+                    x.fillRect(-34, -12, 68, 24);
+                    x.restore()
+                });
+                x.font = CV(26);
+                x.fillStyle = ink;
+                x.textAlign = 'center';
+                x.fillText(r.pick(['fig. 1', 'me, probably', 'do not lose', 'study #' + (c.idx || 1)]), 0, availH / 2 + 40)
+            }
+            x.restore();
+            if (frame === 'box')
+                wrect(ax - 6, ay - 6, aw + 12, availH + 12, 2.6);
             const star = (X, Y, k) => {
                 const p = [];
                 for (let i = 0; i <= 10; i++) {
@@ -4144,10 +5027,10 @@
                 wl(p, 1.8)
             };
             if (r.p(.7))
-                star(ax + aw - r.f(10, 40), ay + ah + r.f(-30, -8), r.f(.8, 1.1));
+                star(pol ? W - m - 20 : ax + aw - r.f(10, 40), pol ? ay + 20 : ay + availH + r.f(-30, -8), r.f(.8, 1.1));
             if (r.p(.5))
-                spiral(ax + r.f(20, 60), ay + r.f(14, 40), 1.2);
-            if (r.p(.6)) {
+                spiral(pol ? m + 14 : ax + r.f(20, 60), pol ? ay + availH - 10 : ay + r.f(14, 40), 1.2);
+            if (!pol && r.p(.6)) {
                 const nx = ax + aw - 110,
                     ny = ay - 4;
                 x.font = CV(24);
@@ -4156,8 +5039,21 @@
                 x.fillText(r.pick(['fig. 1', 'study', 'the idea!!', 'v2?', 'sketch']), nx, ny);
                 wl([[nx - 8, ny - 6], [nx - 26, ny + 4], [nx - 34, ny + 24]], 2)
             }
+            if (sticky) {
+                const sx = m + 10,
+                    sw = W - 2 * m - 20,
+                    sh = T.th + tpad * 2;
+                x.save();
+                x.translate(sx + sw / 2, ty + sh / 2 - tpad + 8);
+                x.rotate(r.f(-1.5, 1.5) * Math.PI / 180);
+                x.fillStyle = 'rgba(0,0,0,.15)';
+                x.fillRect(-sw / 2 + 4, -sh / 2 + 6, sw, sh);
+                x.fillStyle = r.pick(['#fff27a', '#ffd1e6', '#c8f2ff']);
+                x.fillRect(-sw / 2, -sh / 2, sw, sh);
+                x.restore()
+            }
             x.textBaseline = 'alphabetic';
-            drawFit(x, T, 0, ty, 1.18, ink, 'left', m + 12);
+            drawFit(x, T, 0, ty, 1.18, ink, 'left', m + (sticky ? 30 : 12));
             if (c.pt) {
                 const X = W - m - 46,
                     Y = H - m - 40;
@@ -4175,13 +5071,7 @@
                 x.textBaseline = 'alphabetic';
                 x.fillText('proxy - not for sale', m + 6, H - m + 6)
             }
-            if (st.border) {
-                x.fillStyle = '#111';
-                x.beginPath();
-                x.rect(0, 0, W, H);
-                x.rect(24, 24, W - 48, H - 48);
-                x.fill('evenodd')
-            }
+            bord(x)
         }
 
         function renderFiligree(x, r, c, s) {
@@ -4211,23 +5101,22 @@
                     t: '#f5e9d4',
                     a: '#9c4a5d'
                 }]),
-                light = lum(p.bg) > .5,
-                PS = f => `400 ${f}px "Pinyon Script",cursive`,
+                light = lum(p.bg) > .5;
+            const PS = f => `400 ${f}px "Pinyon Script",cursive`,
                 CG = f => `500 ${f}px "Cormorant Garamond",serif`,
                 CGI = f => `italic 500 ${f}px "Cormorant Garamond",serif`,
                 CB = f => `600 ${f}px "Cormorant Garamond",serif`;
+            const shape = r.pick(['oval', 'circle', 'arch', 'cut']),
+                nameTop = r.p(.35),
+                border = r.pick(['corners', 'lace', 'minimal']);
             x.fillStyle = p.bg;
             x.fillRect(0, 0, W, H);
-            const rr = (X, Y, w, h, rad) => {
-                x.beginPath();
-                x.roundRect ? x.roundRect(X, Y, w, h, rad) : x.rect(X, Y, w, h)
-            };
             x.strokeStyle = p.g;
             x.lineWidth = 2;
-            rr(18, 18, W - 36, H - 36, 14);
+            rrect(x, 18, 18, W - 36, H - 36, 14);
             x.stroke();
             x.lineWidth = 1;
-            rr(26, 26, W - 52, H - 52, 10);
+            rrect(x, 26, 26, W - 52, H - 52, 10);
             x.stroke();
             const spiral = (cx, cy, r0, turns, dir, a0) => {
                 x.beginPath();
@@ -4279,10 +5168,45 @@
                 x.stroke();
                 x.restore()
             };
-            orn(40, 40, 1, 0);
-            orn(W - 40, 40, 1, Math.PI / 2);
-            orn(W - 40, H - 40, 1, Math.PI);
-            orn(40, H - 40, 1, -Math.PI / 2);
+            if (border === 'corners') {
+                orn(40, 40, 1, 0);
+                orn(W - 40, 40, 1, Math.PI / 2);
+                orn(W - 40, H - 40, 1, Math.PI);
+                orn(40, H - 40, 1, -Math.PI / 2)
+            }
+            else if (border === 'lace') {
+                x.strokeStyle = p.g;
+                x.lineWidth = 1.1;
+                const lp = (X, Y, k) => {
+                    x.beginPath();
+                    x.arc(X, Y, k, 0, 7);
+                    x.stroke()
+                };
+                for (let X = 40; X <= W - 40; X += 13) {
+                    lp(X, 34, X % 26 < 13 ? 5 : 3);
+                    lp(X, H - 34, X % 26 < 13 ? 5 : 3)
+                }
+                for (let Y = 47; Y <= H - 47; Y += 13) {
+                    lp(34, Y, Y % 26 < 13 ? 5 : 3);
+                    lp(W - 34, Y, Y % 26 < 13 ? 5 : 3)
+                }
+                orn(40, 40, .6, 0);
+                orn(W - 40, 40, .6, Math.PI / 2);
+                orn(W - 40, H - 40, .6, Math.PI);
+                orn(40, H - 40, .6, -Math.PI / 2)
+            }
+            else {
+                x.fillStyle = p.g;
+                [[W / 2, 18], [W / 2, H - 18], [18, H / 2], [W - 18, H / 2]].forEach(([a, b]) => {
+                    x.beginPath();
+                    x.moveTo(a, b - 8);
+                    x.lineTo(a + 8, b);
+                    x.lineTo(a, b + 8);
+                    x.lineTo(a - 8, b);
+                    x.closePath();
+                    x.fill()
+                })
+            }
             const top = (cx, cy, k) => {
                 x.save();
                 x.strokeStyle = p.g;
@@ -4295,94 +5219,171 @@
                 x.stroke();
                 x.restore()
             };
-            const cost = costSyms(c.cost).join('');
-            if (cost) {
-                x.font = CB(24);
-                const cw = Math.max(56, x.measureText(cost).width + 40);
+            const cart = (txt, cy, f) => {
+                x.font = CB(f);
+                const cw = Math.max(56, x.measureText(txt).width + 40);
                 x.strokeStyle = p.g;
                 x.lineWidth = 1.8;
                 x.beginPath();
-                x.ellipse(W / 2, 58, cw / 2, 22, 0, 0, 7);
+                x.ellipse(W / 2, cy, cw / 2, 22, 0, 0, 7);
                 x.stroke();
                 x.beginPath();
-                x.ellipse(W / 2, 58, cw / 2 + 6, 27, 0, 0, 7);
+                x.ellipse(W / 2, cy, cw / 2 + 6, 27, 0, 0, 7);
                 x.stroke();
                 x.fillStyle = p.t;
                 x.textAlign = 'center';
                 x.textBaseline = 'middle';
-                x.fillText(cost, W / 2, 60)
-            } else
+                x.fillText(txt, W / 2, cy + 2)
+            };
+            const nameDraw = y => {
+                const nf = fitName(x, c.name, PS, 62, 24, W - 170);
+                x.font = PS(nf);
+                x.fillStyle = p.g;
+                x.textAlign = 'center';
+                x.textBaseline = 'alphabetic';
+                x.fillText(c.name, W / 2, y);
+                const nw = x.measureText(c.name).width;
+                x.strokeStyle = p.g;
+                x.lineWidth = 1.5;
+                spiral(W / 2 - nw / 2 - 30, y - nf * .25, 9, 1.3, 1, 0);
+                spiral(W / 2 + nw / 2 + 30, y - nf * .25, 9, 1.3, -1, Math.PI);
+                return nf
+            };
+            const cost = costSyms(c.cost).join('');
+            if (cost)
+                cart(cost, 58, 24);
+            else
                 top(W / 2, 52, 1);
-            const cx = W / 2,
-                cy = r.f(268, 282),
+            let ay = 96;
+            if (nameTop) {
+                nameDraw(cost ? 140 : 120);
+                ay = cost ? 168 : 148
+            }
+            const AH = nameTop ? 340 : 370,
                 ex = r.f(185, 205),
-                ey = r.f(178, 192);
+                cx = W / 2;
+            let path,
+                box;
+            if (shape === 'oval') {
+                const ey = AH / 2,
+                    cy = ay + ey;
+                path = o => {
+                    x.beginPath();
+                    x.ellipse(cx, cy, ex + o, ey + o, 0, 0, 7)
+                };
+                box = {
+                    x: cx - ex,
+                    y: cy - ey,
+                    w: ex * 2,
+                    h: ey * 2
+                }
+            }
+            else if (shape === 'circle') {
+                const rad = Math.min(AH / 2, ex),
+                    cy = ay + rad;
+                path = o => {
+                    x.beginPath();
+                    x.arc(cx, cy, rad + o, 0, 7)
+                };
+                box = {
+                    x: cx - rad,
+                    y: cy - rad,
+                    w: rad * 2,
+                    h: rad * 2
+                }
+            }
+            else if (shape === 'arch') {
+                const aw = ex * 2,
+                    ax = cx - ex;
+                path = o => {
+                    x.beginPath();
+                    x.moveTo(ax - o, ay + AH + o);
+                    x.lineTo(ax - o, ay + ex);
+                    x.arc(cx, ay + ex, ex + o, Math.PI, 0);
+                    x.lineTo(ax + aw + o, ay + AH + o);
+                    x.closePath()
+                };
+                box = {
+                    x: ax,
+                    y: ay,
+                    w: aw,
+                    h: AH
+                }
+            }
+            else {
+                const aw = ex * 2.2,
+                    ax = cx - aw / 2,
+                    k = 40;
+                path = o => {
+                    x.beginPath();
+                    x.moveTo(ax + k - o, ay - o);
+                    x.lineTo(ax + aw - k + o, ay - o);
+                    x.quadraticCurveTo(ax + aw - k + o, ay + k - o, ax + aw + o, ay + k - o);
+                    x.lineTo(ax + aw + o, ay + AH - k + o);
+                    x.quadraticCurveTo(ax + aw - k + o, ay + AH - k + o, ax + aw - k + o, ay + AH + o);
+                    x.lineTo(ax + k - o, ay + AH + o);
+                    x.quadraticCurveTo(ax + k - o, ay + AH - k + o, ax - o, ay + AH - k + o);
+                    x.lineTo(ax - o, ay + k - o);
+                    x.quadraticCurveTo(ax + k - o, ay + k - o, ax + k - o, ay - o);
+                    x.closePath()
+                };
+                box = {
+                    x: ax,
+                    y: ay,
+                    w: aw,
+                    h: AH
+                }
+            }
             x.save();
-            x.beginPath();
-            x.ellipse(cx, cy, ex, ey, 0, 0, 7);
+            path(0);
             x.clip();
-            placeArt(x, c, s, {
-                x: cx - ex,
-                y: cy - ey,
-                w: ex * 2,
-                h: ey * 2
-            }, src => light ? tint(src, '#2b2216', p.bg, '#d9c9a6', '#b8a07a', .5) : gmap(src, [p.bg, p.a, p.g, p.t]));
+            placeArt(x, c, s, box, src => light ? tint(src, '#2b2216', p.bg, '#d9c9a6', '#b8a07a', .5) : gmap(src, [p.bg, p.a, p.g, p.t]));
             x.restore();
             x.strokeStyle = p.g;
             x.lineWidth = 3;
-            x.beginPath();
-            x.ellipse(cx, cy, ex, ey, 0, 0, 7);
+            path(0);
             x.stroke();
             x.lineWidth = 1.2;
-            x.beginPath();
-            x.ellipse(cx, cy, ex + 22, ey + 22, 0, 0, 7);
+            path(22);
             x.stroke();
-            for (let i = 0; i < 72; i++) {
-                const a = i / 72 * Math.PI * 2,
-                    X = cx + Math.cos(a) * (ex + 11),
-                    Y = cy + Math.sin(a) * (ey + 11);
-                x.beginPath();
-                x.arc(X, Y, i % 2 ? 3.2 : 5.5, 0, 7);
-                x.lineWidth = 1.1;
-                x.stroke()
+            if (shape === 'oval' || shape === 'circle') {
+                const rx = box.w / 2 + 11,
+                    ry = box.h / 2 + 11,
+                    ccy = box.y + box.h / 2;
+                for (let i = 0; i < 72; i++) {
+                    const a = i / 72 * Math.PI * 2;
+                    x.beginPath();
+                    x.arc(cx + Math.cos(a) * rx, ccy + Math.sin(a) * ry, i % 2 ? 3.2 : 5.5, 0, 7);
+                    x.lineWidth = 1.1;
+                    x.stroke()
+                }
             }
-            let y = cy + ey + 76;
-            const nf = fitName(x, c.name, PS, 62, 24, W - 170);
-            x.font = PS(nf);
-            x.fillStyle = p.g;
-            x.textAlign = 'center';
-            x.textBaseline = 'alphabetic';
-            x.fillText(c.name, W / 2, y);
-            const nw = x.measureText(c.name).width;
-            x.strokeStyle = p.g;
-            x.lineWidth = 1.5;
-            spiral(W / 2 - nw / 2 - 30, y - nf * .25, 9, 1.3, 1, 0);
-            spiral(W / 2 + nw / 2 + 30, y - nf * .25, 9, 1.3, -1, Math.PI);
+            else {
+                x.fillStyle = p.g;
+                for (let i = 0; i < 5; i++) {
+                    x.beginPath();
+                    x.arc(box.x + box.w * (i + .5) / 5, box.y + box.h + 11, 2.5, 0, 7);
+                    x.fill()
+                }
+            }
+            let y = box.y + box.h + (nameTop ? 44 : 76);
+            if (!nameTop) {
+                nameDraw(y)
+            }
             if (c.type) {
                 x.font = CGI(22);
                 x.fillStyle = p.t;
+                x.textAlign = 'center';
+                x.textBaseline = 'alphabetic';
                 x.fillText(c.type, W / 2, y + 28);
                 y += 28
             }
             const paras = mkParas(c, CG, CGI, p.t, p.g),
                 T = fitText(x, paras, W - 150, H - (c.pt ? 120 : 80) - (y + 10), 27, 13, 1.15);
             drawFit(x, T, W / 2, y + 8, 1.15, p.t, 'center');
-            if (c.pt) {
-                x.font = CB(26);
-                const pw = Math.max(70, x.measureText(c.pt).width + 44);
-                x.strokeStyle = p.g;
-                x.lineWidth = 1.8;
-                x.beginPath();
-                x.ellipse(W / 2, H - 76, pw / 2, 24, 0, 0, 7);
-                x.stroke();
-                x.beginPath();
-                x.ellipse(W / 2, H - 76, pw / 2 + 6, 29, 0, 0, 7);
-                x.stroke();
-                x.fillStyle = p.t;
-                x.textAlign = 'center';
-                x.textBaseline = 'middle';
-                x.fillText(c.pt, W / 2, H - 74)
-            } else
+            if (c.pt)
+                cart(c.pt, H - 76, 26);
+            else
                 top(W / 2, H - 70, 1);
             if (st.mark) {
                 x.font = CGI(12);
@@ -4391,13 +5392,7 @@
                 x.textBaseline = 'alphabetic';
                 x.fillText('proxy — not for sale', W / 2, H - 34)
             }
-            if (st.border) {
-                x.fillStyle = '#111';
-                x.beginPath();
-                x.rect(0, 0, W, H);
-                x.rect(24, 24, W - 48, H - 48);
-                x.fill('evenodd')
-            }
+            bord(x)
         }
 
         function renderHose(x, r, c, s) {
@@ -4421,60 +5416,107 @@
                 K = '#161210',
                 LG = f => `400 ${f}px "Luckiest Guy",cursive`,
                 FR = f => `600 ${f}px "Fredoka",sans-serif`;
+            const title = r.pick(['arc', 'arc', 'banner', 'burst']),
+                artT = r.pick(['iris', 'porthole', 'film']);
             x.fillStyle = p.bg;
             x.fillRect(0, 0, W, H);
             for (let i = 0; i < 900; i++) {
                 x.fillStyle = `rgba(80,50,20,${r.f(.03, .1)})`;
                 x.fillRect(r.f(0, W), r.f(0, H), 1.5, 1.5)
             }
-            const rr = (X, Y, w, h, rad) => {
-                x.beginPath();
-                x.roundRect ? x.roundRect(X, Y, w, h, rad) : x.rect(X, Y, w, h)
-            };
             x.strokeStyle = K;
             x.lineWidth = 10;
-            rr(18, 18, W - 36, H - 36, 34);
+            rrect(x, 18, 18, W - 36, H - 36, 34);
             x.stroke();
             x.lineWidth = 3;
-            rr(34, 34, W - 68, H - 68, 24);
+            rrect(x, 34, 34, W - 68, H - 68, 24);
             x.stroke();
-            const arcText = (t, cx, cy, R, f) => {
+            const outl = (t, X, Y, f, fill) => {
                 x.font = LG(f);
-                ls(x, '1px');
-                const ws = [...t].map(ch => x.measureText(ch).width),
-                    tot = ws.reduce((a, b) => a + b, 0) / R;
-                let a = -Math.PI / 2 - tot / 2;
-                [...t].forEach((ch, i) => {
-                    const w = ws[i] / R;
-                    a += w / 2;
-                    x.save();
-                    x.translate(cx + Math.cos(a) * R, cy + Math.sin(a) * R);
-                    x.rotate(a + Math.PI / 2);
-                    x.textAlign = 'center';
-                    x.textBaseline = 'alphabetic';
-                    x.lineJoin = 'round';
-                    x.fillStyle = K;
-                    x.fillText(ch, 4, 5);
-                    x.lineWidth = 8;
-                    x.strokeStyle = K;
-                    x.strokeText(ch, 0, 0);
-                    x.fillStyle = p.a;
-                    x.fillText(ch, 0, 0);
-                    x.restore();
-                    a += w / 2
-                });
-                ls(x, '0px')
+                x.textAlign = 'center';
+                x.textBaseline = 'alphabetic';
+                x.lineJoin = 'round';
+                x.fillStyle = K;
+                x.fillText(t, X + 4, Y + 5);
+                x.lineWidth = 8;
+                x.strokeStyle = K;
+                x.strokeText(t, X, Y);
+                x.fillStyle = fill;
+                x.fillText(t, X, Y)
             };
             const nm = c.name.toUpperCase(),
                 syms = costSyms(c.cost);
             let f = 74;
             for (; f > 26; f -= 2) {
                 x.font = LG(f);
-                if (x.measureText(nm).width <= W * .78)
+                if (x.measureText(nm).width <= W * (title === 'banner' ? .66 : .78))
                     break
             }
-            const R = Math.max(520, x.measureText(nm).width * 1.25);
-            arcText(nm, W / 2, 96 + f * .75 + R, R, f);
+            if (title === 'arc') {
+                ls(x, '1px');
+                x.font = LG(f);
+                const ws = [...nm].map(ch => x.measureText(ch).width),
+                    R = Math.max(520, x.measureText(nm).width * 1.25),
+                    tot = ws.reduce((a, b) => a + b, 0) / R,
+                    cy0 = 96 + f * .75 + R;
+                let a = -Math.PI / 2 - tot / 2;
+                [...nm].forEach((ch, i) => {
+                    const w = ws[i] / R;
+                    a += w / 2;
+                    x.save();
+                    x.translate(W / 2 + Math.cos(a) * R, cy0 + Math.sin(a) * R);
+                    x.rotate(a + Math.PI / 2);
+                    outl(ch, 0, 0, f, p.a);
+                    x.restore();
+                    a += w / 2
+                });
+                ls(x, '0px')
+            }
+            else if (title === 'banner') {
+                const by = 74,
+                    bh = f + 30,
+                    bw = Math.min(W - 120, x.measureText(nm).width + 70);
+                x.fillStyle = p.a;
+                x.strokeStyle = K;
+                x.lineWidth = 5;
+                [[-1], [1]].forEach(([d]) => {
+                    x.beginPath();
+                    const ex = W / 2 + d * bw / 2;
+                    x.moveTo(ex, by + 16);
+                    x.lineTo(ex + d * 52, by + 16);
+                    x.lineTo(ex + d * 36, by + 16 + bh / 2);
+                    x.lineTo(ex + d * 52, by + 16 + bh);
+                    x.lineTo(ex, by + 16 + bh);
+                    x.closePath();
+                    x.fill();
+                    x.stroke()
+                });
+                x.beginPath();
+                x.moveTo(W / 2 - bw / 2, by);
+                x.quadraticCurveTo(W / 2, by - 14, W / 2 + bw / 2, by);
+                x.lineTo(W / 2 + bw / 2, by + bh);
+                x.quadraticCurveTo(W / 2, by + bh - 14, W / 2 - bw / 2, by + bh);
+                x.closePath();
+                x.fill();
+                x.stroke();
+                outl(nm, W / 2, by + bh / 2 + f * .38, f, p.bg)
+            }
+            else {
+                const cy0 = 90 + f * .3;
+                x.fillStyle = p.b;
+                x.strokeStyle = K;
+                x.lineWidth = 5;
+                x.beginPath();
+                for (let i = 0; i < 36; i++) {
+                    const a = i / 36 * Math.PI * 2,
+                        k = i % 2 ? .78 : 1;
+                    x.lineTo(W / 2 + Math.cos(a) * (W * .42) * k, cy0 + Math.sin(a) * (f * .95) * k)
+                }
+                x.closePath();
+                x.fill();
+                x.stroke();
+                outl(nm, W / 2, cy0 + f * .36, f, p.a)
+            }
             const spark = (X, Y, k) => {
                 x.fillStyle = K;
                 x.beginPath();
@@ -4485,13 +5527,15 @@
                 x.quadraticCurveTo(X, Y, X, Y - 12 * k);
                 x.fill()
             };
-            spark(64, 70, 1);
-            spark(W - 64, 70, 1);
-            spark(84, 112, .6);
-            spark(W - 84, 112, .6);
+            if (title !== 'burst') {
+                spark(64, 70, 1);
+                spark(W - 64, 70, 1);
+                spark(84, 112, .6);
+                spark(W - 84, 112, .6)
+            }
             syms.forEach((sy, i) => {
                 const X = W / 2 - (syms.length - 1) * 23 + i * 46,
-                    Y = 60 + (i % 2 ? -4 : 4);
+                    Y = title === 'banner' ? 50 : 58 + (i % 2 ? -4 : 4);
                 x.fillStyle = K;
                 x.beginPath();
                 x.arc(X, Y, 19, 0, 7);
@@ -4502,13 +5546,13 @@
                 x.textBaseline = 'middle';
                 x.fillText(sy, X, Y + 2)
             });
-            let y = 96 + f * 1.05;
+            let y = title === 'banner' ? 74 + f + 56 : 96 + f * 1.05;
             if (c.type) {
                 x.font = FR(19);
                 const t = c.type.toUpperCase(),
                     w = x.measureText(t).width + 34;
                 x.fillStyle = p.b;
-                rr(W / 2 - w / 2, y, w, 36, 18);
+                rrect(x, W / 2 - w / 2, y, w, 36, 18);
                 x.fill();
                 x.lineWidth = 3.5;
                 x.strokeStyle = K;
@@ -4520,52 +5564,112 @@
                 y += 48
             } else
                 y += 10;
-            const paras = mkParas(c, FR, f => `500 ${f}px "Fredoka",sans-serif`, K, '#6a4a2a'),
-                T = fitText(x, paras, W - 140 - (c.pt ? 70 : 0), 280, 27, 13, 1.2);
-            const tb = T.th + 34,
+            const paras = mkParas(c, FR, f2 => `500 ${f2}px "Fredoka",sans-serif`, K, '#6a4a2a'),
+                T = fitText(x, paras, W - 140 - (c.pt ? 70 : 0), 280, 27, 13, 1.2),
+                tb = T.th + 34,
                 ty = H - 52 - tb,
                 ay = y + 4,
                 ah = Math.max(200, ty - ay - 20),
                 ax = 56,
                 aw = W - 112;
-            rr(ax + 7, ay + 7, aw, ah, 26);
-            x.fillStyle = K;
-            x.fill();
-            x.save();
-            rr(ax, ay, aw, ah, 26);
-            x.clip();
-            placeArt(x, c, s, {
-                x: ax,
-                y: ay,
-                w: aw,
-                h: ah
-            }, src => gmap(src, [K, K, '#7a5a3a', p.bg]));
-            x.fillStyle = K;
-            x.beginPath();
-            x.rect(ax, ay, aw, ah);
-            x.ellipse(ax + aw / 2, ay + ah / 2, aw * .56, ah * .6, 0, 0, 7);
-            x.fill('evenodd');
-            x.strokeStyle = 'rgba(243,227,191,.35)';
-            x.lineWidth = 1;
-            for (let i = 0; i < 3; i++) {
-                const X = r.f(ax, ax + aw);
+            const sep = src => gmap(src, [K, K, '#7a5a3a', p.bg]);
+            if (artT === 'porthole') {
+                const rad = Math.min(ah, aw) / 2,
+                    cx = W / 2,
+                    cy = ay + ah / 2;
+                x.fillStyle = K;
                 x.beginPath();
-                x.moveTo(X, ay);
-                x.lineTo(X + r.f(-8, 8), ay + ah);
+                x.arc(cx + 6, cy + 6, rad + 14, 0, 7);
+                x.fill();
+                x.save();
+                x.beginPath();
+                x.arc(cx, cy, rad, 0, 7);
+                x.clip();
+                placeArt(x, c, s, {
+                    x: cx - rad,
+                    y: cy - rad,
+                    w: rad * 2,
+                    h: rad * 2
+                }, sep);
+                x.restore();
+                x.lineWidth = 14;
+                x.strokeStyle = K;
+                x.beginPath();
+                x.arc(cx, cy, rad + 7, 0, 7);
+                x.stroke();
+                x.fillStyle = p.b;
+                for (let i = 0; i < 10; i++) {
+                    const a = i / 10 * Math.PI * 2;
+                    x.beginPath();
+                    x.arc(cx + Math.cos(a) * (rad + 7), cy + Math.sin(a) * (rad + 7), 3.5, 0, 7);
+                    x.fill()
+                }
+            }
+            else if (artT === 'film') {
+                const sw = 34;
+                rrect(x, ax, ay, aw, ah, 10);
+                x.fillStyle = K;
+                x.fill();
+                x.save();
+                x.beginPath();
+                x.rect(ax + sw, ay + 8, aw - sw * 2, ah - 16);
+                x.clip();
+                placeArt(x, c, s, {
+                    x: ax + sw,
+                    y: ay + 8,
+                    w: aw - sw * 2,
+                    h: ah - 16
+                }, sep);
+                x.restore();
+                x.fillStyle = p.bg;
+                for (let Y = ay + 14; Y < ay + ah - 18; Y += 26) {
+                    rrect(x, ax + 9, Y, 16, 14, 3);
+                    x.fill();
+                    rrect(x, ax + aw - 25, Y, 16, 14, 3);
+                    x.fill()
+                }
+            }
+            else {
+                rrect(x, ax + 7, ay + 7, aw, ah, 26);
+                x.fillStyle = K;
+                x.fill();
+                x.save();
+                rrect(x, ax, ay, aw, ah, 26);
+                x.clip();
+                placeArt(x, c, s, {
+                    x: ax,
+                    y: ay,
+                    w: aw,
+                    h: ah
+                }, sep);
+                x.fillStyle = K;
+                x.beginPath();
+                x.rect(ax, ay, aw, ah);
+                x.ellipse(ax + aw / 2, ay + ah / 2, aw * .56, ah * .6, 0, 0, 7);
+                x.fill('evenodd');
+                x.strokeStyle = 'rgba(243,227,191,.35)';
+                x.lineWidth = 1;
+                for (let i = 0; i < 3; i++) {
+                    const X = r.f(ax, ax + aw);
+                    x.beginPath();
+                    x.moveTo(X, ay);
+                    x.lineTo(X + r.f(-8, 8), ay + ah);
+                    x.stroke()
+                }
+                x.restore();
+                rrect(x, ax, ay, aw, ah, 26);
+                x.lineWidth = 6;
+                x.strokeStyle = K;
                 x.stroke()
             }
-            x.restore();
-            rr(ax, ay, aw, ah, 26);
-            x.lineWidth = 6;
-            x.strokeStyle = K;
-            x.stroke();
-            rr(54, ty + 6, W - 108, tb, 22);
+            rrect(x, 54, ty + 6, W - 108, tb, 22);
             x.fillStyle = K;
             x.fill();
-            rr(48, ty, W - 108, tb, 22);
+            rrect(x, 48, ty, W - 108, tb, 22);
             x.fillStyle = '#fbf1d8';
             x.fill();
             x.lineWidth = 5;
+            x.strokeStyle = K;
             x.stroke();
             x.textBaseline = 'alphabetic';
             drawFit(x, T, W / 2 - (c.pt ? 35 : 0), ty + 12, 1.2, K, 'center');
@@ -4596,184 +5700,7 @@
                 x.textBaseline = 'alphabetic';
                 x.fillText('PROXY — NOT FOR SALE', W / 2, H - 40)
             }
-            if (st.border) {
-                x.fillStyle = '#111';
-                x.beginPath();
-                x.rect(0, 0, W, H);
-                x.rect(24, 24, W - 48, H - 48);
-                x.fill('evenodd')
-            }
-        }
-
-        const GBP = ['#0f380f', '#306230', '#8bac0f', '#9bbc0f'].map(hex);
-        function pixelate(src, aw, ah, pal) {
-            pal = pal || PICO;
-            const sw = Math.max(16, Math.round(aw / 7)),
-                sh = Math.max(16, Math.round(ah / 7)),
-                sm = mk(sw, sh),
-                q = sm.getContext('2d');
-            q.filter = 'contrast(1.3) saturate(1.4)';
-            q.drawImage(src, 0, 0, sw, sh);
-            q.filter = 'none';
-            const im = q.getImageData(0, 0, sw, sh),
-                d = im.data,
-                gbm = pal === GBP;
-            for (let y = 0; y < sh; y++)
-                for (let xx = 0; xx < sw; xx++) {
-                    const i = (y * sw + xx) * 4,
-                        o = (BY[(y % 4) * 4 + xx % 4] / 16 - .5) * 44;
-                    let best = 0,
-                        bd = 1e9;
-                    if (gbm) {
-                        const L = d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11 + o;
-                        best = Math.max(0, Math.min(3, Math.floor(L / 64)))
-                    }
-                    else
-                        for (let k = 0; k < pal.length; k++) {
-                            const P = pal[k],
-                                dr = d[i] + o - P[0],
-                                dg = d[i + 1] + o - P[1],
-                                db = d[i + 2] + o - P[2],
-                                dd = dr * dr * .3 + dg * dg * .59 + db * db * .11;
-                            if (dd < bd) {
-                                bd = dd;
-                                best = k
-                            }
-                        }
-                    d[i] = pal[best][0];
-                    d[i + 1] = pal[best][1];
-                    d[i + 2] = pal[best][2]
-                }
-            q.putImageData(im, 0, 0);
-            return sm
-        }
-        function renderPixel(x, r, c, s) {
-            const PS = f => `400 ${f}px "Press Start 2P",monospace`,
-                VT = f => `400 ${f}px "VT323",monospace`,
-                P = 6,
-                gb = r.p(.3);
-            const K = gb ? {
-                bg: '#306230',
-                box: '#0f380f',
-                edge: '#9bbc0f',
-                name: '#9bbc0f',
-                type: '#8bac0f',
-                typeEdge: '#8bac0f',
-                pt: '#306230',
-                txt: '#9bbc0f',
-                dim: '#8bac0f',
-                stars: ['#8bac0f', '#9bbc0f'],
-                gem: () => '#8bac0f',
-                gemT: '#0f380f',
-                pal: GBP
-            }
-            : {
-                bg: r.pick(['#1d2b53', '#1d2b53', '#7e2553', '#008751', '#5f574f']),
-                box: '#000',
-                edge: '#fff1e8',
-                name: '#ffec27',
-                type: '#29adff',
-                typeEdge: '#29adff',
-                pt: '#ff004d',
-                txt: '#fff1e8',
-                dim: '#c2c3c7',
-                stars: ['#fff1e8', '#c2c3c7', '#83769c'],
-                gem: sy => ({
-                    W: '#fff1e8',
-                    U: '#29adff',
-                    B: '#83769c',
-                    R: '#ff004d',
-                    G: '#00e436'
-                })[sy[0]] || '#c2c3c7',
-                gemT: '#000',
-                pal: PICO
-            };
-            const box = (X, Y, w, h, fill, edge) => {
-                x.fillStyle = edge;
-                x.fillRect(X + P, Y, w - 2 * P, h);
-                x.fillRect(X, Y + P, w, h - 2 * P);
-                x.fillStyle = fill;
-                x.fillRect(X + 2 * P, Y + P, w - 4 * P, h - 2 * P);
-                x.fillRect(X + P, Y + 2 * P, w - 2 * P, h - 4 * P)
-            };
-            x.fillStyle = K.bg;
-            x.fillRect(0, 0, W, H);
-            for (let i = 0; i < 50; i++) {
-                x.fillStyle = r.pick(K.stars);
-                x.fillRect(Math.round(r.f(0, W) / P) * P, Math.round(r.f(0, H) / P) * P, P, P)
-            }
-            const m = 18;
-            box(m, m, W - 2 * m, 84, K.box, K.edge);
-            const syms = costSyms(c.cost),
-                gw = syms.length * 40,
-                NM = c.name.toUpperCase();
-            const nf = fitName(x, NM, PS, 30, 8, W - 2 * m - 60 - gw);
-            x.font = PS(nf);
-            x.fillStyle = K.name;
-            x.textAlign = 'left';
-            x.textBaseline = 'middle';
-            x.fillText(NM, m + 22, m + 44);
-            syms.forEach((sy, i) => {
-                const gx = W - m - 22 - (syms.length - i) * 40 + 4,
-                    gy = m + 26;
-                x.fillStyle = K.gem(sy);
-                x.fillRect(gx + P, gy, 36 - 2 * P, 36);
-                x.fillRect(gx, gy + P, 36, 36 - 2 * P);
-                x.fillStyle = K.gemT;
-                x.font = PS(12);
-                x.textAlign = 'center';
-                x.fillText(sy.slice(0, 2), gx + 18, gy + 19)
-            });
-            const paras = mkParas(c, VT, VT, K.txt, K.dim);
-            const T = fitText(x, paras, W - 2 * m - 48, 300, 36, 18, 1.0, .4);
-            const th = T.th + 44,
-                ty = H - m - th;
-            let ay = m + 96;
-            if (c.type) {
-                box(m, ay, W - 2 * m, 52, K.box, K.typeEdge);
-                const TT = c.type.toUpperCase();
-                x.font = PS(Math.min(14, fitName(x, TT, PS, 14, 7, W - 2 * m - 40)));
-                x.fillStyle = K.type;
-                x.textAlign = 'left';
-                x.fillText(TT, m + 22, ay + 27);
-                ay += 60
-            }
-            const ah = ty - ay - 10;
-            box(m, ay, W - 2 * m, ah, K.box, K.edge);
-            x.imageSmoothingEnabled = false;
-            placeArt(x, c, s, {
-                x: m + 2 * P,
-                y: ay + 2 * P,
-                w: W - 2 * m - 4 * P,
-                h: ah - 4 * P
-            }, src => pixelate(src, W - 2 * m - 4 * P, ah - 4 * P, K.pal));
-            x.imageSmoothingEnabled = true;
-            box(m, ty, W - 2 * m, th, K.box, K.edge);
-            x.textBaseline = 'alphabetic';
-            drawFit(x, T, 0, ty + 18, 1.0, K.txt, 'left', m + 24, .4);
-            if (c.pt) {
-                const pw = Math.max(110, c.pt.length * 24 + 40);
-                box(W - m - pw, ty - 34, pw, 56, K.pt, K.edge);
-                x.font = PS(20);
-                x.fillStyle = K.edge;
-                x.textAlign = 'center';
-                x.textBaseline = 'middle';
-                x.fillText(c.pt, W - m - pw / 2, ty - 5)
-            }
-            if (st.mark) {
-                x.font = VT(18);
-                x.fillStyle = K.dim;
-                x.textAlign = 'right';
-                x.textBaseline = 'alphabetic';
-                x.fillText('PROXY - NOT FOR SALE', W - m - 14, H - m - 10)
-            }
-            if (st.border) {
-                x.fillStyle = '#111';
-                x.beginPath();
-                x.rect(0, 0, W, H);
-                x.rect(24, 24, W - 48, H - 48);
-                x.fill('evenodd')
-            }
+            bord(x)
         }
 
         /* ---------- card ---------- */
@@ -5293,28 +6220,32 @@
             a.rel = 'noopener';
             el.append(a, document.createTextNode((f.cred.artist ? ' — ' + f.cred.artist : '') + ' · ' + f.cred.src + (f.list.length > 1 ? ` (${f.i + 1}/${f.list.length})` : '')))
         }
+        function makeFig(c) {
+            const fig = document.createElement('figure');
+            st.figs.set(c.name.toLowerCase(), fig);
+            fig.innerHTML = '<div class="cv"></div><figcaption><span class="nm"></span><button type="button" class="md">Modify</button><span class="ed" hidden>edited</span><span class="cred"></span></figcaption>';
+            fig.querySelector('.md').onclick = () => openMod(c);
+            markEdited(fig, c);
+            showCred(fig, c);
+            fig.querySelector('.nm').textContent = c.name;
+            if (c.qty > 1) {
+                const q = document.createElement('span');
+                q.className = 'q';
+                q.textContent = '×' + c.qty;
+                fig.querySelector('figcaption').insertBefore(q, fig.querySelector('.md'))
+            }
+            fig.querySelector('.cv').setAttribute('aria-label', c.name + ' proxy card');
+            fig._copies = [];
+            return fig
+        }
         async function renderAll() {
             const tok = ++job,
                 g = $('#grid');
             g.textContent = '';
             st.figs.clear();
             for (const c of st.cards) {
-                const fig = document.createElement('figure');
-                st.figs.set(c.name.toLowerCase(), fig);
-                fig.innerHTML = '<div class="cv"></div><figcaption><span class="nm"></span><button type="button" class="md">Modify</button><span class="ed" hidden>edited</span><span class="cred"></span></figcaption>';
-                fig.querySelector('.md').onclick = () => openMod(c);
-                markEdited(fig, c);
-                showCred(fig, c);
-                fig.querySelector('.nm').textContent = c.name;
-                if (c.qty > 1) {
-                    const q = document.createElement('span');
-                    q.className = 'q';
-                    q.textContent = '×' + c.qty;
-                    fig.querySelector('figcaption').insertBefore(q, fig.querySelector('.md'))
-                }
-                fig.querySelector('.cv').setAttribute('aria-label', c.name + ' proxy card');
+                const fig = makeFig(c);
                 g.append(fig);
-                fig._copies = [];
                 drawFig(fig, c);
                 await frame();
                 if (tok !== job)
@@ -6253,6 +7184,66 @@
             e.target.value = ''
         };
         $('#apply').onclick = () => load($('#csv').value);
+        const csvEsc = v => {
+            v = String(v ?? '');
+            return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v
+        };
+        function syncCSV() {
+            const cols = ['name', 'cost', 'type', 'text', 'flavor', 'pt', 'art', 'qty', 'search'];
+            $('#csv').value = [cols.join(','), ...st.cards.map(c => cols.map(k => csvEsc(k === 'text' || k === 'flavor' ? (c[k] || '').replace(/\n/g, '\\n') : c[k])).join(','))].join('\n') + '\n'
+        }
+        $('#addBtn').onclick = async () => {
+            const v = id => $(id).value.trim(),
+                name = v('#fName');
+            if (!name) {
+                $('#addMsg').textContent = 'Give the card a name first.';
+                $('#fName').focus();
+                return
+            }
+            const c = {
+                name,
+                cost: v('#fCost'),
+                type: v('#fType'),
+                text: $('#fText').value.trim(),
+                flavor: $('#fFlavor').value.trim(),
+                pt: v('#fPt'),
+                art: '',
+                search: v('#fSearch'),
+                qty: Math.min(99, Math.max(1, parseInt(v('#fQty')) || 1))
+            };
+            const f = $('#fArt').files[0];
+            if (f) {
+                try {
+                    st.cardImg.set(name.toLowerCase(), await createImageBitmap(f))
+                } catch {
+                    $('#addMsg').textContent = 'Couldn’t read that image; the card was added without it.'
+                }
+            }
+            st.cards.push(c);
+            c.idx = st.cards.length;
+            syncCSV();
+            const fig = makeFig(c);
+            fig.classList.add('new');
+            $('#grid').append(fig);
+            drawFig(fig, c);
+            const total = st.cards.reduce((a, c) => a + c.qty, 0);
+            say(`${st.cards.length} cards (${total} to print, ${Math.ceil(total / 9)} page${total > 9 ? 's' : ''}).`);
+            $('#addMsg').textContent = `Added "${name}" as card ${st.cards.length}.`;
+            fig.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+            if (st.net && c.search && !f && !artSrc(c))
+                findArt(c, false)
+        };
+        $('#addClear').onclick = () => {
+            $('#af').reset();
+            $('#addMsg').textContent = ''
+        };
+        $('#af').onsubmit = e => {
+            e.preventDefault();
+            $('#addBtn').click()
+        };
         $('#look').onchange = e => {
             st.mode = e.target.value;
             $('#cust').hidden = st.mode !== 'custom';
