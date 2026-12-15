@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Quick & Easy Playtest Cards</title>
+    <title>Cut and paste proxies</title>
     <meta name="claude:search" content="A generator for printable Magic: The Gathering proxy cards in a punk zine, ransom-note collage style or as clean Gamma-style playtest cards, vintage cigarette cards, pulp comic panels, illuminated manuscript pages, Art Deco, Art Nouveau, Bauhaus, synthwave, 8-bit pixel art, brutalism, chinoiserie, doodle sketch, filigree or rubber-hose cartoon. Upload a CSV of card names, costs, types and rules text, pull public-domain art from The Met, the Cleveland Museum of Art, Wikimedia Commons, the Art Institute of Chicago or the Smithsonian, or add your own images, and each card gets its own cut-out letters, halftoned art and photocopier grime, or a clean Gamma playtest look. Export a print-ready PDF of 63 x 88 mm cards with crop marks, nine to a page, or a zip of card PNGs.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -286,7 +286,6 @@
                 </label>
             </span>
             <button id="shuffle" type="button">Shuffle layouts</button>
-            <p>
             <label class="chk">
                 <input id="border" type="checkbox">
                  Black border
@@ -306,11 +305,11 @@
             <label class="rng">
                 Art lightness 
                 <input id="light" type="range" min="-50" max="50" value="0">
-            </label><p>Paper Size:
+            </label>
             <select id="paper" aria-label="Paper size">
                 <option value="letter">Letter</option>
                 <option value="a4">A4</option>
-            </select> Gaps:
+            </select>
             <select id="gap" aria-label="Spacing">
                 <option value="0">Cards touching</option>
                 <option value="2">2 mm gaps</option>
@@ -668,6 +667,41 @@
         color: var(--mute)
     }
 
+    .mdcust {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        padding-left:calc(8.5em + 10px)
+    }
+
+    .mdcust[hidden] {
+        display:none
+    }
+
+    .mdcust span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 700;
+        font-size: 15px;
+        min-height:44px
+    }
+
+    .mdcust input {
+        width: 44px;
+        height: 44px;
+        padding: 2px;
+        border: 2px solid var(--line);
+        background: var(--card);
+        cursor: pointer
+    }
+
+    @media (max-width: 720px) {
+        .mdcust {
+            padding-left: 0
+        }
+    }
+
     .mdc h3 {
         font: 400 20px/1 Anton, Impact, sans-serif;
         margin: 12px 0 0
@@ -709,6 +743,20 @@
                     <select id="mdLook"></select>
                     <span></span>
                 </label>
+                <div id="mdCust" class="mdcust" hidden>
+                    <span>
+                        Ink 
+                        <input type="color" id="mdInk">
+                    </span>
+                    <span>
+                        Accent 
+                        <input type="color" id="mdSpot">
+                    </span>
+                    <span>
+                        Paper 
+                        <input type="color" id="mdPaper">
+                    </span>
+                </div>
                 <label>
                     Photocopy 
                     <select id="mdCopy">
@@ -759,6 +807,31 @@
                 <p class="note" style="margin:4px 0 0">Treatment changes the halftone or dither in the punk and Gamma styles. "Original image" works in every style.</p>
                 <button type="button" id="mdReset">Reset this card</button>
             </div>
+        </div>
+    </dialog>
+    <dialog id="faDlg" aria-labelledby="faT" style="width:min(560px,94vw)">
+        <h2 id="faT" style="font:400 28px/1.05 Anton,Impact,sans-serif;margin:0 0 12px">
+            Find art for all 
+            <span id="faN"></span>
+             cards?
+        </h2>
+        <p style="margin:0 0 12px">
+            This runs a fresh search for every card using the sources and settings ticked in the art panel, and replaces the museum art they have now.
+            <span id="faEd"></span>
+        </p>
+        <label id="faUpRow" style="display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700">
+            <input type="checkbox" id="faUp" style="width:20px;height:20px;accent-color:var(--pink)">
+             Also replace images I uploaded myself (
+            <span id="faUpN"></span>
+             cards)
+        </label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+            <button type="button" id="faGo" style="background:var(--pink);color:#111;border-color:#111">
+                Search all 
+                <span id="faN2"></span>
+                 cards
+            </button>
+            <button type="button" id="faNo">Cancel</button>
         </div>
     </dialog>
     <dialog id="pick" aria-labelledby="pkT">
@@ -1100,6 +1173,9 @@
                 paper: '#f5efe0'
             },
             ov: new Map(),
+            pref: new Set(),
+            gen: 0,
+            stop: false,
             meth: null,
             zoom: 1,
             ax: .5,
@@ -1896,8 +1972,9 @@
         function artSrc(c) {
             const k = s => (s || '').toLowerCase().trim(),
                 a = k(c.art),
-                n = k(c.name);
-            return st.cardImg.get(n) || (a && (st.imgs.get(a) || st.imgs.get(a.replace(/\.[a-z0-9]+$/, '')))) || st.imgs.get(n) || st.found.get(n)?.bmp || null
+                n = k(c.name),
+                fb = st.found.get(n)?.bmp;
+            return st.cardImg.get(n) || (st.pref.has(n) && fb) || (a && (st.imgs.get(a) || st.imgs.get(a.replace(/\.[a-z0-9]+$/, '')))) || st.imgs.get(n) || st.found.get(n)?.bmp || null
         }
         function cover(q, img, pw, ph) {
             const sc = Math.max(pw / img.width, ph / img.height) * (st.zoom || 1);
@@ -2398,10 +2475,9 @@
             x.font = `400 15px ${SC}`;
             x.fillStyle = p.edge;
             x.textAlign = 'center';
-            x.fillText(`No. ${c.idx || 1}  ·  ${r.pick(BRANDS).toUpperCase()}`, W / 2, H - 46);
             if (st.mark) {
-                x.font = `italic 400 12px ${F}`;
-                x.fillText('Proxy — not for sale', W / 2, H - 32)
+                x.font = `italic 400 13px ${F}`;
+                x.fillText('Proxy — not for sale', W / 2, H - 40)
             }
             if (st.border) {
                 x.fillStyle = '#111';
@@ -6115,7 +6191,7 @@
             }
             x.putImageData(im, 0, 0)
         }
-        const OVK = ['style', 'mode', 'copy', 'grit', 'light', 'meth', 'zoom', 'ax', 'ay'];
+        const OVK = ['style', 'mode', 'custom', 'copy', 'grit', 'light', 'meth', 'zoom', 'ax', 'ay'];
         function render(c, s) {
             const o = st.ov.get(c.name.toLowerCase());
             if (!o)
@@ -6223,11 +6299,28 @@
             a.rel = 'noopener';
             el.append(a, document.createTextNode((f.cred.artist ? ' — ' + f.cred.artist : '') + ' · ' + f.cred.src + (f.list.length > 1 ? ` (${f.i + 1}/${f.list.length})` : '')))
         }
+        async function savePng(c, btn) {
+            btn.disabled = true;
+            const old = btn.textContent;
+            btn.textContent = '…';
+            await frame();
+            try {
+                const blob = await new Promise(r => render(c, EXP).toBlob(r, 'image/png'));
+                const nm = (c.name.replace(/[^A-Za-z0-9 _.-]+/g, '').trim().replace(/\s+/g, '-') || 'card') + '.png';
+                await save(nm, blob, `Saved ${nm} (63 × 88 mm at about 300 dpi).`)
+            }
+            catch {
+                say('Couldn’t make that PNG.')
+            }
+            btn.textContent = old;
+            btn.disabled = false
+        }
         function makeFig(c) {
             const fig = document.createElement('figure');
             st.figs.set(c.name.toLowerCase(), fig);
-            fig.innerHTML = '<div class="cv"></div><figcaption><span class="nm"></span><button type="button" class="md">Modify</button><span class="ed" hidden>edited</span><span class="cred"></span></figcaption>';
+            fig.innerHTML = '<div class="cv"></div><figcaption><span class="nm"></span><button type="button" class="md">Modify</button><button type="button" class="pn">PNG</button><span class="ed" hidden>edited</span><span class="cred"></span></figcaption>';
             fig.querySelector('.md').onclick = () => openMod(c);
+            fig.querySelector('.pn').onclick = e => savePng(c, e.currentTarget);
             markEdited(fig, c);
             showCred(fig, c);
             fig.querySelector('.nm').textContent = c.name;
@@ -6621,15 +6714,19 @@
                 fig = st.figs.get(k);
             let f = st.found.get(k);
             try {
-                if (!f || !f.list.length) {
+                if (!f || !f.list.length || f.gen !== st.gen) {
                     fmsg(`Searching for "${c.name}"…`);
                     const r = await search(c);
                     f = {
                         list: r.list,
                         i: -1,
-                        q: r.q
+                        q: r.q,
+                        gen: st.gen,
+                        bmp: f?.bmp,
+                        cred: f?.cred
                     };
-                    st.found.set(k, f)
+                    st.found.set(k, f);
+                    step = true
                 }
                 if (!f.list.length) {
                     fmsg(`No public-domain match for "${c.name}". Try a "search" column with simpler words.`);
@@ -6645,6 +6742,7 @@
                         f.bmp = await loadImg(h.url);
                         f.cred = h;
                         st.cardImg.delete(k);
+                        st.pref.add(k);
                         if (fig) {
                             drawFig(fig, c);
                             showCred(fig, c)
@@ -6663,22 +6761,60 @@
                 return false
             }
         }
-        async function findAll() {
+        const hasUpload = c => {
+            const n = c.name.toLowerCase(),
+                a = (c.art || '').toLowerCase().trim();
+            return st.cardImg.has(n) && !st.pref.has(n) || !!(a && (st.imgs.get(a) || st.imgs.get(a.replace(/\.[a-z0-9]+$/, '')))) || st.imgs.has(n)
+        };
+        function askFindAll() {
+            if ($('#findAll').dataset.run) {
+                st.stop = true;
+                fmsg('Stopping after this card…');
+                return
+            }
+            const n = st.cards.length,
+                up = st.cards.filter(hasUpload).length,
+                ed = st.cards.filter(c => st.ov.has(c.name.toLowerCase())).length;
+            $('#faN').textContent = n;
+            $('#faN2').textContent = n;
+            $('#faEd').textContent = ed ? ` That includes ${ed} card${ed > 1 ? 's' : ''} you've changed with Modify; their other settings stay as they are.` : '';
+            $('#faUpRow').hidden = !up;
+            $('#faUpN').textContent = up;
+            $('#faUp').checked = false;
+            $('#faDlg').showModal()
+        }
+        async function findAll(replaceUp) {
             const b = $('#findAll');
-            b.disabled = true;
+            b.dataset.run = '1';
+            b.textContent = 'Stop searching';
+            st.stop = false;
             let n = 0,
-                i = 0;
+                i = 0,
+                skip = 0;
             for (const c of st.cards) {
                 i++;
+                if (st.stop)
+                    break;
                 const k = c.name.toLowerCase();
-                if (st.cardImg.has(k) || (artSrc(c) && !st.found.get(k)))
-                    continue;
+                if (!replaceUp && hasUpload(c)) {
+                    skip++;
+                    continue
+                }
+                st.found.delete(k);
+                st.pref.delete(k);
                 fmsg(`Searching ${i} of ${st.cards.length}: "${c.name}"…`);
-                if (await findArt(c, false))
-                    n++
+                if (await findArt(c, false)) {
+                    n++;
+                    if (replaceUp)
+                        st.cardImg.delete(k)
+                }
+                if ($('#mod').open && mdC === c)
+                    mdDraw()
             }
-            fmsg(`Found art for ${n} card${n === 1 ? '' : 's'}. Use Find under a card to see all matches or search your own words.`);
-            b.disabled = false
+            fmsg((st.stop ? 'Stopped. ' : '') + `Found new art for ${n} card${n === 1 ? '' : 's'}` + (skip ? `, kept your own images on ${skip}` : '') + '. Use Modify → Find art… on any card to see every match or search your own words.');
+            delete b.dataset.run;
+            b.textContent = 'Find art for all cards';
+            st.stop = false
         }
         async function probe() {
             const t = async u => {
@@ -6698,7 +6834,15 @@
                 a
             }
         }
-        $('#findAll').onclick = findAll;
+        $('#findAll').onclick = askFindAll;
+        $('#faGo').onclick = () => {
+            $('#faDlg').close();
+            findAll($('#faUp').checked)
+        };
+        $('#faNo').onclick = () => $('#faDlg').close();
+        ['#sMet', '#sCma', '#sWik', '#sAic', '#sSi', '#prints', '#siKey'].forEach(id => $(id).addEventListener('change', () => {
+            st.gen++
+        }));
         function pkRender(c, f) {
             const k = c.name.toLowerCase(),
                 g = $('#pkGrid');
@@ -6727,6 +6871,7 @@
                         f.cred = h;
                         f.i = i;
                         st.cardImg.delete(k);
+                        st.pref.add(k);
                         const fig = st.figs.get(k);
                         if (fig) {
                             drawFig(fig, c);
@@ -6753,6 +6898,7 @@
                     list: r.list,
                     i: -1,
                     q: r.q,
+                    gen: st.gen,
                     bmp: prev?.bmp,
                     cred: prev?.cred
                 };
@@ -6773,7 +6919,7 @@
             $('#pkQ').placeholder = queries(c)[0] || 'search words';
             if (!d.open)
                 d.showModal();
-            if (f && f.list.length)
+            if (f && f.list.length && f.gen === st.gen)
                 pkRender(c, f);
             else
                 pkSearch(c)
@@ -6814,6 +6960,11 @@
                 tag = k => o[k] === undefined ? ' · all cards' : '';
             $('#mdStyle').value = o.style || '';
             $('#mdLook').value = o.mode || '';
+            const cu = o.custom || st.custom;
+            $('#mdCust').hidden = o.mode !== 'custom';
+            $('#mdInk').value = cu.ink;
+            $('#mdSpot').value = cu.spot;
+            $('#mdPaper').value = cu.paper;
             $('#mdCopy').value = o.copy === undefined ? '' : o.copy ? '1' : '0';
             $('#mdMeth').value = o.meth || '';
             const grit = Math.round(g('grit', st.grit) * 100);
@@ -6870,7 +7021,31 @@
             mdDraw()
         }
         $('#mdStyle').onchange = e => setOv('style', e.target.value || undefined);
-        $('#mdLook').onchange = e => setOv('mode', e.target.value || undefined);
+        $('#mdLook').onchange = e => {
+            const v = e.target.value;
+            if (v === 'custom' && !ovOf(mdC).custom) {
+                const key = mdC.name.toLowerCase();
+                st.ov.set(key, {
+                    ...ovOf(mdC),
+                    custom: {
+                        ...st.custom
+                    }
+                })
+            } else if (v !== 'custom' && ovOf(mdC).custom) {
+                const o = {
+                    ...ovOf(mdC)
+                };
+                delete o.custom;
+                st.ov.set(mdC.name.toLowerCase(), o)
+            }
+            setOv('mode', v || undefined)
+        };
+        const mdCustSet = () => setOv('custom', {
+            ink: $('#mdInk').value,
+            spot: $('#mdSpot').value,
+            paper: $('#mdPaper').value
+        });
+        ['#mdInk', '#mdSpot', '#mdPaper'].forEach(id => $(id).oninput = mdCustSet);
         $('#mdCopy').onchange = e => setOv('copy', e.target.value === '' ? undefined : e.target.value === '1');
         $('#mdMeth').onchange = e => setOv('meth', e.target.value || undefined);
         $('#mdGrit').oninput = e => setOv('grit', e.target.value / 100);
