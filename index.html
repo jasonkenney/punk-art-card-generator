@@ -9327,7 +9327,7 @@
                 url = base + '#d=' + code;
             $('#shUrl').value = url;
             $('#shMsg').textContent = '';
-            $('#shInfo').textContent = `Anyone who opens this link sees your ${st.cards.length} card${st.cards.length > 1 ? 's' : ''} with the same styles, colors, layouts and per-card settings, and the museum art you picked. They can then change things for themselves; nothing comes back to you.`;
+            $('#shInfo').textContent = `Share or bookmark your ${st.cards.length} card${st.cards.length > 1 ? 's' : ''} with the same styles, colors, layouts and per-card settings, and the museum art you picked. Uploaded art will not be included. Any further edits will need a new share link.`;
             const w = [];
             if (skipped)
                 w.push(`${skipped} card${skipped > 1 ? 's use images' : ' uses an image'} you uploaded from your computer. Those can't go in a link, so viewers will see placeholder art there.`);
