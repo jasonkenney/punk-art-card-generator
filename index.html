@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Quick &amp; Easy Playtest Cards</title>
-    <meta name="claude:search" content="Quick &amp; Easy Playtest Cards: a generator for printable Magic: The Gathering playtest and proxy cards in a punk zine, ransom-note collage style or as clean Gamma-style playtest cards, vintage cigarette cards, pulp comic panels, illuminated manuscript pages, Art Deco, Art Nouveau, Bauhaus, synthwave, 8-bit pixel art, brutalism, chinoiserie, doodle sketch, filigree, rubber-hose cartoon, sports cards, movie posters, playbills, wanted posters, constructivist propaganda or drip painting. Upload a CSV of card names, costs, types and rules text, pull public-domain art from The Met, the Cleveland Museum of Art, Wikimedia Commons, the Art Institute of Chicago or the Smithsonian, or add your own images, and each card gets its own cut-out letters, halftoned art and photocopier grime, or a clean Gamma playtest look. Share a deck as a link, or export a print-ready PDF of 63 x 88 mm cards with crop marks, nine to a page, or a zip of card PNGs.">
+    <meta name="claude:search" content="Quick &amp; Easy Playtest Cards: a generator for printable Magic: The Gathering playtest and proxy cards in a punk zine, ransom-note collage style or as clean Gamma-style playtest cards, vintage cigarette cards, pulp comic panels, illuminated manuscript pages, Art Deco, Art Nouveau, Bauhaus, synthwave, 8-bit pixel art, brutalism, chinoiserie, doodle sketch, filigree, rubber-hose cartoon, sports cards, movie posters, playbills, wanted posters, constructivist propaganda or drip painting. Upload a CSV of card names, costs, types and rules text, pull public-domain art from The Met, the Cleveland Museum of Art, the Art Institute of Chicago, the Rijksmuseum, Europeana or Openverse, or add your own images, and each card gets its own cut-out letters, halftoned art and photocopier grime, or a clean Gamma playtest look. Share a deck as a link, or export a print-ready PDF of 63 x 88 mm cards with crop marks, nine to a page, or a zip of card PNGs.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Abril+Fatface&family=Bungee&family=Rubik+Mono+One&family=Playfair+Display:wght@900&family=Alfa+Slab+One&family=UnifrakturMaguntia&family=Archivo+Black&family=Ultra&family=Rye&family=Bebas+Neue&family=Oswald:wght@700&family=Special+Elite&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Permanent+Marker&family=Black+Ops+One&family=DM+Serif+Display&family=Tinos:ital,wght@0,400;0,700;1,400&family=Arimo:wght@400;700&family=Archivo+Narrow:wght@700&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Bangers&family=Comic+Neue:wght@700&family=Limelight&family=Josefin+Sans:ital,wght@0,300;0,400;0,700;1,300&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Orbitron:wght@900&family=Exo+2:ital,wght@0,500;1,400&family=Press+Start+2P&family=VT323&family=Space+Mono:wght@400;700&family=Caveat:wght@700&family=Patrick+Hand&family=Pinyon+Script&family=Luckiest+Guy&family=Fredoka:wght@500;600&family=Graduate&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -20,7 +20,7 @@
     }
 
     :root[data-theme=light] {
-        color-scheme:light
+        color-scheme: light
     }
 
     :root[data-theme=dark] {
@@ -245,11 +245,11 @@
         display: inline-flex;
         flex-wrap: wrap;
         gap: 10px;
-        align-items:center
+        align-items: center
     }
 
     .cust[hidden] {
-        display:none
+        display: none
     }
 
     .cust label {
@@ -299,15 +299,20 @@
             </summary>
             <div class="wrap">
                 <label class="btn">
-                    Load CSV
+
+                                        Load CSV
+                                        
                     <input id="csvIn" type="file" accept=".csv,text/csv,text/plain" hidden>
                 </label>
                 <button id="pasteBtn" type="button">Paste CSV</button>
                 <button id="addOpen" type="button">Add a card</button>
                 <label class="btn">
-                    Upload images
+
+                                        Upload images
+                                        
                     <input id="artIn" type="file" accept="image/*" multiple hidden>
                 </label>
+                <button type="button" id="findAll" title="Search every public-domain source for art for all cards">Find art</button>
                 <select id="style" aria-label="Card style">
                     <option value="deco">Art Deco</option>
                     <option value="nouveau">Art Nouveau</option>
@@ -348,37 +353,53 @@
                 </select>
                 <span id="cust" class="cust" hidden>
                     <label>
-                        Ink 
+
+                                                Ink 
+                                                
                         <input type="color" id="cInk" value="#1f2a44">
                     </label>
                     <label>
-                        Accent 
+
+                                                Accent 
+                                                
                         <input type="color" id="cSpot" value="#e4572e">
                     </label>
                     <label>
-                        Paper 
+
+                                                Paper 
+                                                
                         <input type="color" id="cPaper" value="#f5efe0">
                     </label>
                 </span>
                 <button id="shuffle" type="button">Shuffle layouts</button>
                 <label class="chk">
                     <input id="border" type="checkbox">
-                     Black border
+
+                                         Black border
+                                    
                 </label>
                 <label class="chk">
                     <input id="mark" type="checkbox" checked>
-                     Proxy mark
+
+                                         Proxy mark
+                                    
                 </label>
                 <label class="chk">
                     <input id="copy" type="checkbox" checked>
-                     Photocopy effect
+
+                                         Photocopy effect
+                                    
                 </label>
                 <label class="rng">
-                    Copier grit 
+
+                                        Copier grit 
+                                        
                     <input id="grit" type="range" min="0" max="100" value="60">
                 </label>
                 <label class="rng">
-                    Art lightness 
+
+                                        Art lightness 
+                                        
                     <input id="light" type="range" min="-50" max="50" value="0">
                 </label>
                 <select id="paper" aria-label="Paper size">
@@ -543,42 +564,16 @@
     }
     </style>
     <main class="wrap">
-        <details id="findD" class="fold findf" open>
-            <summary>
-                <span class="ft">Find public-domain art</span>
-                <span class="fh">Search museum collections by card name</span>
-            </summary>
-            <div class="find" id="find">
-                <label>
-                    <input type="checkbox" id="sMet" checked>
-                     The Met
-                </label>
-                <label>
-                    <input type="checkbox" id="sCma" checked>
-                     Cleveland Museum of Art
-                </label>
-                <label>
-                    <input type="checkbox" id="sWik" checked>
-                     Wikimedia Commons
-                </label>
-                <label>
-                    <input type="checkbox" id="sAic" checked>
-                     Art Institute of Chicago
-                </label>
-                <label>
-                    <input type="checkbox" id="sSi">
-                     Smithsonian
-                </label>
-                <input type="text" id="siKey" placeholder="api.data.gov key" aria-label="Smithsonian API key">
-                <label>
-                    <input type="checkbox" id="prints" checked>
-                     Prefer prints &amp; engravings
-                </label>
-                <button type="button" id="findAll">Find art for all cards</button>
-                <button type="button" id="credits">Copy art credits</button>
-                <p id="findMsg">Searches by card name, creature type and card type, or by a "search" column if your CSV has one. Find all picks the best-ranked match for each card. Find under a card shows every match so you can choose, or search your own words. Only images marked public domain or CC0 are used.</p>
-            </div>
-        </details>
+        <div hidden aria-hidden="true">
+            <input type="checkbox" id="sMet" checked>
+            <input type="checkbox" id="sCma" checked>
+            <input type="checkbox" id="sAic" checked>
+            <input type="checkbox" id="sAll" checked>
+            <input type="checkbox" id="prints" checked>
+            <div class="find" id="find"></div>
+            <p id="findMsg"></p>
+            <button type="button" id="credits"></button>
+        </div>
         <p class="note" id="sharedNote" hidden style="background:var(--pink);color:#111;padding:10px 12px;font-weight:700"></p>
         <p class="note" id="note">Sample cards below. Load or paste a CSV, or add cards one at a time. Cards without an image get generated placeholder art.</p>
         <div id="grid"></div>
@@ -660,8 +655,7 @@
         aspect-ratio: 3/4;
         object-fit: cover;
         background: #d9d6cc;
-        display: block;
-        filter: grayscale(1) contrast(1.2)
+        display: block
     }
 
     .pk.on {
@@ -686,7 +680,7 @@
 
     @media (max-width: 720px) {
         .mdw {
-            grid-template-columns:minmax(0, 1fr)
+            grid-template-columns: minmax(0, 1fr)
         }
 
         #mdCv {
@@ -749,11 +743,11 @@
         display: flex;
         flex-wrap: wrap;
         gap: 14px;
-        padding-left:calc(8.5em + 10px)
+        padding-left: calc(8.5em + 10px)
     }
 
     .mdcust[hidden] {
-        display:none
+        display: none
     }
 
     .mdcust span {
@@ -762,7 +756,7 @@
         gap: 6px;
         font-weight: 700;
         font-size: 15px;
-        min-height:44px
+        min-height: 44px
     }
 
     .mdcust input {
@@ -805,38 +799,52 @@
                     <button type="button" id="mdRemix">Remix layout</button>
                     <button type="button" id="mdFind">Find art…</button>
                     <label class="btn" style="display:inline-flex;min-height:44px;font-size:15px">
-                        Upload art
+
+                                                Upload art
+                                                
                         <input id="mdUp" type="file" accept="image/*" hidden>
                     </label>
                     <button type="button" id="mdClear">Clear art</button>
                 </div>
                 <h3>Look</h3>
                 <label>
-                    Style 
+
+                                        Style 
+                                        
                     <select id="mdStyle"></select>
                     <span></span>
                 </label>
                 <label>
-                    Colors 
+
+                                        Colors 
+                                        
                     <select id="mdLook"></select>
                     <span></span>
                 </label>
                 <div id="mdCust" class="mdcust" hidden>
                     <span>
-                        Ink 
+
+                                                Ink 
+                                                
                         <input type="color" id="mdInk">
                     </span>
                     <span>
-                        Accent 
+
+                                                Accent 
+                                                
                         <input type="color" id="mdSpot">
                     </span>
                     <span>
-                        Paper 
+
+                                                Paper 
+                                                
                         <input type="color" id="mdPaper">
                     </span>
                 </div>
                 <label>
-                    Photocopy 
+
+                                        Photocopy 
+                                        
                     <select id="mdCopy">
                         <option value="">Same as all cards</option>
                         <option value="1">On</option>
@@ -845,13 +853,17 @@
                     <span></span>
                 </label>
                 <label>
-                    Copier grit 
+
+                                        Copier grit 
+                                        
                     <input type="range" id="mdGrit" min="0" max="100">
                     <span class="v" id="mdGritV"></span>
                 </label>
                 <h3>Art</h3>
                 <label>
-                    Treatment 
+
+                                        Treatment 
+                                        
                     <select id="mdMeth">
                         <option value="">Style default</option>
                         <option value="half">Halftone dots</option>
@@ -863,22 +875,30 @@
                     <span></span>
                 </label>
                 <label>
-                    Lightness 
+
+                                        Lightness 
+                                        
                     <input type="range" id="mdLight" min="-50" max="50">
                     <span class="v" id="mdLightV"></span>
                 </label>
                 <label>
-                    Zoom 
+
+                                        Zoom 
+                                        
                     <input type="range" id="mdZoom" min="100" max="300">
                     <span class="v" id="mdZoomV"></span>
                 </label>
                 <label>
-                    Left – right 
+
+                                        Left – right 
+                                        
                     <input type="range" id="mdAx" min="0" max="100">
                     <span class="v" id="mdAxV"></span>
                 </label>
                 <label>
-                    Up – down 
+
+                                        Up – down 
+                                        
                     <input type="range" id="mdAy" min="0" max="100">
                     <span class="v" id="mdAyV"></span>
                 </label>
@@ -900,25 +920,39 @@
     </dialog>
     <dialog id="faDlg" aria-labelledby="faT" style="width:min(560px,94vw)">
         <h2 id="faT" style="font:400 28px/1.05 Anton,Impact,sans-serif;margin:0 0 12px">
-            Find art for all 
+
+                        Find art for all 
+                        
             <span id="faN"></span>
-             cards?
+
+                         cards?
+                    
         </h2>
         <p style="margin:0 0 12px">
-            This runs a fresh search for every card using the sources and settings ticked in the art panel, and replaces the museum art they have now.
+
+                        This runs a fresh search for every card across every public-domain source (the Met, Cleveland, the Art Institute of Chicago, the Rijksmuseum, Europeana and Openverse), and replaces the museum art they have now.
+                        
             <span id="faEd"></span>
         </p>
         <label id="faUpRow" style="display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700">
             <input type="checkbox" id="faUp" style="width:20px;height:20px;accent-color:var(--pink)">
-             Also replace images I uploaded myself (
+
+                         Also replace images I uploaded myself (
+                        
             <span id="faUpN"></span>
-             cards)
+
+                         cards)
+                    
         </label>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
             <button type="button" id="faGo" style="background:var(--pink);color:#111;border-color:#111">
-                Search all 
+
+                                Search all 
+                                
                 <span id="faN2"></span>
-                 cards
+
+                                 cards
+                            
             </button>
             <button type="button" id="faNo">Cancel</button>
         </div>
@@ -1053,7 +1087,13 @@
                     <a href="https://publicdomainreview.org/">The Public Domain Review</a>
                 </li>
                 <li>
-                    <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>
+                    <a href="https://www.europeana.eu/">Europeana</a>
+                </li>
+                <li>
+                    <a href="https://www.rijksmuseum.nl/en/rijksstudio">Rijksmuseum</a>
+                </li>
+                <li>
+                    <a href="https://openverse.org/">Openverse</a>
                 </li>
             </ul>
         </div>
@@ -1065,15 +1105,15 @@
         </form>
         <p class="pophelp">Paste rows from a spreadsheet or a CSV file, or edit the deck's current CSV. The first row must be the column names (see "CSV columns" at the bottom of the page). Applying replaces the whole deck.</p>
         <textarea id="csv" spellcheck="false" aria-label="CSV text">name,cost,type,text,flavor,pt,art,qty
-        Xerox Wraith,{2}{B},Creature — Spirit,"Flying\nWhenever Xerox Wraith deals combat damage to a player, create a token that's a copy of it, except it's 1/1.",Every copy a little darker than the last.,2/2,,1
-        Basement Show Goblin,{R},Creature — Goblin Rogue,"Haste\n{R}, {T}: Basement Show Goblin deals 1 damage to any target.",The ceiling is the limit.,1/1,,4
-        Safety Pin Saint,{1}{W}{W},Creature — Human Cleric,"Lifelink\nOther creatures you control get +0/+1.",,2/3,,1
-        Feedback Loop,{1}{U}{U},Instant,Counter target spell. Its controller draws a card.,Play it louder.,,,2
-        Distortion Pedal,{3},Artifact,"{T}: Add one mana of any color.\n{2}, {T}: Target creature gets +2/+0 until end of turn.",,,,1
-        Mosh Pit,,Land,"Mosh Pit enters tapped.\n{T}: Add {R} or {G}.",,,,1
-        Gutter Bloom,{G},Creature — Plant,"Reach\nWhen Gutter Bloom dies, you gain 2 life.",It grows through the cracks.,1/3,,1
-        Riot of Nine Days,{X}{R}{R},Sorcery,Riot of Nine Days deals X damage to each creature and each player.,,,,1
-        </textarea>
+                Xerox Wraith,{2}{B},Creature — Spirit,"Flying\nWhenever Xerox Wraith deals combat damage to a player, create a token that's a copy of it, except it's 1/1.",Every copy a little darker than the last.,2/2,,1
+                Basement Show Goblin,{R},Creature — Goblin Rogue,"Haste\n{R}, {T}: Basement Show Goblin deals 1 damage to any target.",The ceiling is the limit.,1/1,,4
+                Safety Pin Saint,{1}{W}{W},Creature — Human Cleric,"Lifelink\nOther creatures you control get +0/+1.",,2/3,,1
+                Feedback Loop,{1}{U}{U},Instant,Counter target spell. Its controller draws a card.,Play it louder.,,,2
+                Distortion Pedal,{3},Artifact,"{T}: Add one mana of any color.\n{2}, {T}: Target creature gets +2/+0 until end of turn.",,,,1
+                Mosh Pit,,Land,"Mosh Pit enters tapped.\n{T}: Add {R} or {G}.",,,,1
+                Gutter Bloom,{G},Creature — Plant,"Reach\nWhen Gutter Bloom dies, you gain 2 life.",It grows through the cracks.,1/3,,1
+                Riot of Nine Days,{X}{R}{R},Sorcery,Riot of Nine Days deals X damage to each creature and each player.,,,,1
+                </textarea>
         <div class="row">
             <button id="apply" type="button">Apply CSV</button>
             <button id="csvCopy" type="button">Copy CSV</button>
@@ -1171,7 +1211,7 @@
 
     @keyframes flash {
         0% {
-            outline:4px solid var(--pink)
+            outline: 4px solid var(--pink)
         }
 
         100% {
@@ -1191,44 +1231,62 @@
         <p class="pophelp">Fill in the fields to add it as the next card in the deck. It's also written into the deck's CSV, so it's included in exports and share links.</p>
         <form class="af" id="af" autocomplete="off">
             <label>
-                Name 
+
+                                Name 
+                                
                 <small>(required)</small>
                 <input type="text" id="fName" required placeholder="Xerox Wraith">
             </label>
             <label>
-                Mana cost 
+
+                                Mana cost 
+                                
                 <small>{2}{B} or 2B</small>
                 <input type="text" id="fCost" placeholder="{2}{B}">
             </label>
             <label>
-                Type line
+
+                                Type line
+                                
                 <input type="text" id="fType" placeholder="Creature — Spirit">
             </label>
             <label>
-                Power / toughness 
+
+                                Power / toughness 
+                                
                 <small>or loyalty</small>
                 <input type="text" id="fPt" placeholder="2/2">
             </label>
             <label class="wide">
-                Rules text 
+
+                                Rules text 
+                                
                 <small>Use {T}, {R}, {2} for symbols. Press Enter for a new line.</small>
                 <textarea id="fText" placeholder="Flying"></textarea>
             </label>
             <label class="wide">
-                Flavor text
+
+                                Flavor text
+                                
                 <textarea id="fFlavor" style="min-height:60px" placeholder="Every copy a little darker than the last."></textarea>
             </label>
             <label>
-                Copies
+
+                                Copies
+                                
                 <input type="number" id="fQty" min="1" max="99" value="1">
             </label>
             <label>
-                Art search words 
+
+                                Art search words 
+                                
                 <small>optional</small>
                 <input type="text" id="fSearch" placeholder="skeleton woodcut">
             </label>
             <label>
-                Art image 
+
+                                Art image 
+                                
                 <small>optional</small>
                 <input type="file" id="fArt" accept="image/*" style="min-height:44px">
             </label>
@@ -8266,29 +8324,108 @@
                 r = r.concat(await run(false));
             return r
         }
-        async function wik(q, prints) {
+        async function eur(q, prints) {
             const run = async t => {
-                const j = await getJSON('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=20&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=1000&iiextmetadatafilter=License|LicenseShortName|Artist|ObjectName|ImageDescription|Categories&gsrsearch=' + encodeURIComponent(q + ' filetype:bitmap' + (t ? ' (engraving OR woodcut OR etching OR lithograph OR illustration)' : '')));
-                const pages = Object.values(j.query?.pages || {}).sort((a, b) => (a.index || 0) - (b.index || 0));
-                const out = [];
-                for (const pg of pages) {
-                    const ii = pg.imageinfo?.[0],
-                        m = ii?.extmetadata || {};
-                    const lic = (m.License?.value || '').toLowerCase(),
-                        sn = plain(m.LicenseShortName?.value).toLowerCase();
-                    if (!ii?.thumburl || !(lic === 'pd' || lic === 'cc0' || lic.startsWith('pd') || sn.startsWith('public domain') || sn.startsWith('cc0')))
-                        continue;
-                    out.push({
-                        url: ii.thumburl,
-                        th: ii.thumburl,
-                        title: plain(m.ObjectName?.value) || pg.title.replace(/^File:/, '').replace(/\.[a-z0-9]+$/i, ''),
-                        artist: plain(m.Artist?.value).slice(0, 80),
-                        text: pg.title + ' ' + plain(m.ImageDescription?.value).slice(0, 300) + ' ' + (m.Categories?.value || '').replace(/\|/g, ' '),
-                        link: /^https:/.test(ii.descriptionurl || '') ? ii.descriptionurl : 'https://commons.wikimedia.org/',
-                        src: 'Wikimedia Commons'
-                    });
-                    if (out.length > 7)
-                        break
+                const j = await getJSON('https://api.europeana.eu/record/v2/search.json?wskey=api2demo&media=true&thumbnail=true&rows=20&profile=standard&qf=TYPE:IMAGE&qf=' + encodeURIComponent('RIGHTS:*publicdomain*') + (t ? '&qf=' + encodeURIComponent('what:(engraving OR print OR woodcut OR etching OR drawing OR illustration)') : '') + '&query=' + encodeURIComponent(q));
+                return (j.items || []).filter(o => (o.edmPreview || [])[0] && !o.previewNoDistribute && (o.rights || []).some(u => /publicdomain/.test(u))).slice(0, 8).map(o => {
+                    const pv = o.edmPreview[0],
+                        full = (o.edmIsShownBy || [])[0],
+                        cr = (o.dcCreator || []).find(v => !/^https?:/.test(v)) || '';
+                    return {
+                        url: full || pv + '&size=w400',
+                        alt: pv + '&size=w400',
+                        th: pv + '&size=w200',
+                        title: String((o.title || ['Untitled'])[0]).slice(0, 120),
+                        artist: cr,
+                        text: [(o.title || []).join(' '), ...((o.edmConceptLabel || []).map(c => c.def || ''))].join(' ').slice(0, 400),
+                        link: /^https:/.test(o.guid || '') ? o.guid.replace(/\?utm_.*$/, '') : 'https://www.europeana.eu/',
+                        src: 'Europeana'
+                    }
+                })
+            };
+            let r = prints ? await run(true) : [];
+            if (r.length < 3)
+                r = r.concat(await run(false));
+            return r
+        }
+        async function ovs(q, prints) {
+            const run = async t => {
+                const j = await getJSON('https://api.openverse.org/v1/images/?license=pdm,cc0&mature=false&page_size=20&q=' + encodeURIComponent(q + (t ? ' engraving' : '')));
+                return (j.results || []).filter(o => o.url && /^(pdm|cc0)$/i.test(o.license || '')).slice(0, 8).map(o => ({
+                    url: o.url,
+                    alt: o.thumbnail,
+                    th: o.thumbnail || o.url,
+                    title: String(o.title || 'Untitled').slice(0, 120),
+                    artist: String(o.creator || '').slice(0, 80),
+                    text: (o.tags || []).map(t => t.name).join(' ').slice(0, 300),
+                    link: /^https:/.test(o.foreign_landing_url || '') ? o.foreign_landing_url : 'https://openverse.org/',
+                    src: 'Openverse' + (o.source ? ' (' + o.source + ')' : '')
+                }))
+            };
+            let r = prints ? await run(true) : [];
+            if (r.length < 3)
+                r = r.concat(await run(false));
+            return r
+        }
+        async function rjk(q, prints) {
+            const EN = 'http://vocab.getty.edu/aat/300388277',
+                en = a => {
+                    a = Array.isArray(a) ? a : (a ? [a] : []);
+                    const n = a.find(n => n && n['@language'] === 'en') || a[0] || {};
+                    return typeof n === 'string' ? n : (n['@value'] || '')
+                };
+            const hit = o => {
+                if (!o)
+                    return null;
+                let img = null,
+                    web = null;
+                for (const so of o.subject_of || [])
+                    for (const d of so.digitally_carried_by || []) {
+                        const ap = ((d.access_point || [])[0] || {}).id || '',
+                            lic = (d.referred_to_by || []).map(r => (r.content || '') + ' ' + (r._label || '')).join(' ');
+                        if (/^https:\/\/iiif\./.test(ap) && /publicdomain|public domain/i.test(lic))
+                            img = ap;
+                        else if (d.format === 'text/html' && /^https:\/\/www\.rijksmuseum\.nl\//.test(ap))
+                            web = web || ap
+                    }
+                if (!img)
+                    return null;
+                const names = (o.identified_by || []).filter(n => n.type === 'Name'),
+                    nm = (names.find(n => (n.language || []).some(l => l.id === EN)) || names[0] || {}).content || 'Untitled';
+                const who = en((((((o.produced_by || {}).part || [])[0] || {}).carried_out_by || [])[0] || {}).notation);
+                const sz = w => img.replace('/full/max/', '/full/' + w + ',/');
+                return {
+                    url: sz(1000),
+                    alt: sz(600),
+                    th: sz(300),
+                    title: String(nm).slice(0, 120),
+                    artist: /^anonymous$/i.test(who) ? '' : who,
+                    text: (o.classified_as || []).map(c => en(c.notation)).join(' '),
+                    link: web || o.id,
+                    src: 'Rijksmuseum'
+                }
+            };
+            const ld = async u => {
+                const r = await fetch(u, {
+                    headers: {
+                        Accept: 'application/ld+json'
+                    }
+                });
+                if (!r.ok)
+                    throw new Error('HTTP ' + r.status);
+                return r.json()
+            };
+            const run = async t => {
+                const j = await getJSON('https://data.rijksmuseum.nl/search/collection?imageAvailable=true' + (t ? '&type=print' : '') + '&description=' + encodeURIComponent(q));
+                const ids = (j.orderedItems || []).map(o => o.id).filter(u => /^https:\/\/id\.rijksmuseum\.nl\//.test(u)).slice(0, 10),
+                    out = [];
+                for (let i = 0; i < ids.length && out.length < 6; i += 4) {
+                    const objs = await Promise.all(ids.slice(i, i + 4).map(u => ld(u).catch(() => null)));
+                    for (const o of objs) {
+                        const h = hit(o);
+                        if (h)
+                            out.push(h)
+                    }
                 }
                 return out
             };
@@ -8297,33 +8434,17 @@
                 r = r.concat(await run(false));
             return r
         }
-        async function si(q, key) {
-            const j = await getJSON(`https://api.si.edu/openaccess/api/v1.0/search?rows=15&api_key=${encodeURIComponent(key)}&q=${encodeURIComponent(q + ' AND online_media_type:"Images"')}`);
-            const out = [];
-            for (const row of j.response?.rows || []) {
-                const d = row.content?.descriptiveNonRepeating,
-                    ix = row.content?.indexedStructured || {};
-                const m = (d?.online_media?.media || []).find(x => x.usage?.access === 'CC0' && x.content);
-                if (m) {
-                    const u = m.content + (m.content.includes('?') ? '&' : '?');
-                    out.push({
-                        url: u + 'max=900',
-                        th: u + 'max=300',
-                        title: row.title || 'Untitled',
-                        artist: row.content?.freetext?.name?.[0]?.content || '',
-                        text: [...(ix.topic || []), ...(ix.object_type || [])].join(' '),
-                        link: /^https:/.test(d?.record_link || '') ? d.record_link : 'https://collections.si.edu/',
-                        src: 'Smithsonian'
-                    })
-                }
-                if (out.length > 7)
-                    break
+        async function loadHit(h) {
+            try {
+                return await loadImg(h.url)
+            } catch (e) {
+                if (h.alt && h.alt !== h.url)
+                    return loadImg(h.alt);
+                throw e
             }
-            return out
         }
         async function search(c) {
             const prints = $('#prints').checked,
-                key = $('#siKey').value.trim(),
                 src = [];
             const tag = (n, f) => q => f(q).catch(e => {
                 throw new Error(n + ': ' + e.message)
@@ -8332,12 +8453,13 @@
                 src.push(tag('The Met', q => met(q, prints)));
             if ($('#sCma').checked)
                 src.push(tag('Cleveland', q => cma(q, prints)));
-            if ($('#sWik').checked)
-                src.push(tag('Wikimedia Commons', q => wik(q, prints)));
             if ($('#sAic').checked)
                 src.push(tag('Art Institute', q => aic(q, prints)));
-            if ($('#sSi').checked && key)
-                src.push(tag('Smithsonian', q => si(q, key)));
+            if ($('#sAll').checked) {
+                src.push(tag('Rijksmuseum', q => rjk(q, prints)));
+                src.push(tag('Europeana', q => eur(q, prints)));
+                src.push(tag('Openverse', q => ovs(q, prints)));
+            }
             if (!src.length)
                 throw new Error('nosrc');
             const t = terms(c),
@@ -8401,7 +8523,7 @@
             throw last
         }
         const fmsg = t => {
-            $('#findMsg').textContent = t
+            say(t)
         };
         async function findArt(c, step) {
             const k = c.name.toLowerCase(),
@@ -8433,7 +8555,7 @@
                     f.i = (f.i + 1) % f.list.length;
                     const h = f.list[f.i];
                     try {
-                        f.bmp = await loadImg(h.url);
+                        f.bmp = await loadHit(h);
                         f.cred = h;
                         st.cardImg.delete(k);
                         st.pref.add(k);
@@ -8447,11 +8569,11 @@
                         bad.add(h.src)
                     }
                 }
-                fmsg(`Found matches for "${c.name}" but none of the images would load (${[...bad].join(', ')}). Press Test sources to see why.`);
+                fmsg(`Found matches for "${c.name}" but none of the images would load (${[...bad].join(', ')}). A browser extension or network filter may be blocking that museum.`);
                 return false
             }
             catch (e) {
-                fmsg(e.message === 'nosrc' ? 'Pick at least one source (the Smithsonian needs a key).' : e.message === 'neterr' ? 'The museum searches are failing. Something is blocking requests from this page: a privacy or ad-blocking extension, or the browser’s rules for files opened from disk. Try Chrome, or host the page (e.g. drag it onto app.netlify.com/drop).' + (e.detail ? ' (' + e.detail + ')' : '') : 'The search failed. Check your connection and try again.');
+                fmsg(e.message === 'nosrc' ? 'Tick at least one source.' : e.message === 'neterr' ? 'The museum searches are failing. Something is blocking requests from this page: a privacy or ad-blocking extension, or the browser’s rules for files opened from disk. Try Chrome, or host the page (e.g. drag it onto app.netlify.com/drop).' + (e.detail ? ' (' + e.detail + ')' : '') : 'The search failed. Check your connection and try again.');
                 return false
             }
         }
@@ -8507,7 +8629,7 @@
             }
             fmsg((st.stop ? 'Stopped. ' : '') + `Found new art for ${n} card${n === 1 ? '' : 's'}` + (skip ? `, kept your own images on ${skip}` : '') + '. Use Modify → Find art… on any card to see every match or search your own words.');
             delete b.dataset.run;
-            b.textContent = 'Find art for all cards';
+            b.textContent = 'Find art';
             st.stop = false
         }
         async function probe() {
@@ -8529,7 +8651,7 @@
             }
         }
         $('#findAll').onclick = askFindAll;
-        ['barD', 'findD'].forEach(id => {
+        ['barD'].forEach(id => {
             const d = document.getElementById(id);
             try {
                 const v = localStorage.getItem('qepc-' + id);
@@ -8547,7 +8669,7 @@
             findAll($('#faUp').checked)
         };
         $('#faNo').onclick = () => $('#faDlg').close();
-        ['#sMet', '#sCma', '#sWik', '#sAic', '#sSi', '#prints', '#siKey'].forEach(id => $(id).addEventListener('change', () => {
+        ['#sMet', '#sCma', '#sAic', '#sAll', '#prints'].forEach(id => $(id).addEventListener('change', () => {
             st.gen++
         }));
         function pkRender(c, f) {
@@ -8574,7 +8696,7 @@
                     const old = cap.textContent;
                     cap.textContent = 'Loading…';
                     try {
-                        f.bmp = await loadImg(h.url);
+                        f.bmp = await loadHit(h);
                         f.cred = h;
                         f.i = i;
                         st.cardImg.delete(k);
@@ -8614,7 +8736,7 @@
                     pkRender(c, f)
             }
             catch (e) {
-                $('#pkMsg').textContent = e.message === 'nosrc' ? 'Tick at least one source in the art panel.' : 'The search failed' + (e.detail ? ' (' + e.detail + ')' : '') + '. Press Test sources in the art panel to see why.'
+                $('#pkMsg').textContent = e.message === 'nosrc' ? 'No art sources are available.' : 'The search failed' + (e.detail ? ' (' + e.detail + ')' : '') + '. A source may be blocked in this browser.'
             }
         }
         function openPicker(c) {
@@ -8801,52 +8923,6 @@
                 pkGo()
             }
         };
-        $('#test').onclick = async () => {
-            const b = $('#test');
-            b.disabled = true;
-            const out = [];
-            const key = $('#siKey').value.trim();
-            const srcs = [['The Met', q => met(q, false)], ['Cleveland Museum of Art', q => cma(q, false)], ['Wikimedia Commons', q => wik(q, false)], ['Art Institute of Chicago', q => aic(q, false)]];
-            if (key)
-                srcs.push(['Smithsonian', q => si(q, key)]);
-            for (const [n, f] of srcs) {
-                fmsg(out.concat(`${n}: testing…`).join('\n'));
-                let line = n + ': ';
-                try {
-                    const r = await f('moon');
-                    if (!r.length)
-                        line += 'search works but found no public-domain images';
-                    else {
-                        line += `search OK (${r.length} results); `;
-                        try {
-                            await fetchImg(r[0].url);
-                            line += 'images load directly ✓'
-                        } catch (e) {
-                            line += `direct image load failed (${e.message}); `;
-                            try {
-                                await fetchImg(relay('wsrv.nl', r[0].url));
-                                line += 'relay works ✓'
-                            } catch (e2) {
-                                try {
-                                    await fetchImg(relay('images.weserv.nl', r[0].url));
-                                    line += 'backup relay works ✓'
-                                } catch (e3) {
-                                    line += `relay failed too (${e3.message}) ✗`
-                                }
-                            }
-                        }
-                    }
-                }
-                catch (e) {
-                    line += `search failed (${e.message}) ✗`
-                }
-                out.push(line)
-            }
-            if (!key)
-                out.push('Smithsonian: skipped (no key)');
-            fmsg(out.join('\n'));
-            b.disabled = false
-        };
         $('#credits').onclick = async () => {
             const lines = st.cards.map(c => {
                 const f = st.found.get(c.name.toLowerCase());
@@ -8868,6 +8944,8 @@
             if (!m && !a) {
                 if (window.claude) {
                     $('#find').classList.add('off');
+                    $('#findAll').disabled = true;
+                    $('#findAll').title = 'Art search works in the downloaded or hosted copy, not inside Claude';
                     document.querySelectorAll('.fd').forEach(b => b.hidden = true);
                     fmsg('Live art search can’t run inside Claude’s viewer, which blocks requests to other sites. Open the downloaded HTML file in your browser, or host it, and search will work. Uploading images works everywhere.')
                 }
@@ -8876,9 +8954,7 @@
                     fmsg('Can’t reach the Met or the Art Institute from this page right now. A privacy or ad-blocking extension, or the browser’s rules for files opened from disk, may be blocking it. Try Chrome, or host the page (e.g. drag it onto app.netlify.com/drop). You can still press Find to retry.')
                 }
             }
-            else if (!m || !a) {
-                fmsg((m ? 'The Art Institute' : 'The Met') + ' isn’t answering from this page, so searches will use ' + (m ? 'the Met' : 'the Art Institute') + ' only.')
-            }
+
         });
 
         /* ---------- PDF ---------- */
@@ -9287,6 +9363,9 @@
                 if (src && f && src === f.bmp && f.cred)
                     o.a = {
                         u: f.cred.url,
+                        ...(f.cred.alt && f.cred.alt !== f.cred.url ? {
+                            al: f.cred.alt
+                        } : {}),
                         t: f.cred.title,
                         ar: f.cred.artist,
                         l: f.cred.link,
@@ -9421,13 +9500,14 @@
                     h = {
                         url: o.a.u,
                         th: o.a.u,
+                        alt: /^https:\/\//.test(o.a.al || '') ? o.a.al : undefined,
                         title: String(o.a.t || 'Untitled'),
                         artist: String(o.a.ar || ''),
                         link: /^https:\/\//.test(o.a.l || '') ? o.a.l : o.a.u,
                         src: String(o.a.s || '')
                     };
                 try {
-                    const bmp = await loadImg(h.url);
+                    const bmp = await loadHit(h);
                     st.found.set(k, {
                         list: [h],
                         i: 0,
