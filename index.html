@@ -375,6 +375,7 @@
                     </label>
                 </span>
                 <button id="shuffle" type="button">Shuffle layouts</button>
+                <button id="resetAll" type="button">Reset all styles</button>
                 <label class="chk">
                     <input id="border" type="checkbox">
 
@@ -919,6 +920,25 @@
             <button type="button" id="shCopy" style="background:var(--pink);color:#111;border-color:#111">Copy link</button>
             <button type="button" id="shClose">Close</button>
             <span id="shMsg" style="align-self:center;font-size:14px"></span>
+        </div>
+    </dialog>
+    <dialog id="rsDlg" aria-labelledby="rsT" style="width:min(560px,94vw)">
+        <h2 id="rsT" style="font:400 28px/1.05 Anton,Impact,sans-serif;margin:0 0 12px">Reset all styles?</h2>
+        <p style="margin:0 0 12px" id="rsMsg"></p>
+        <p style="margin:0 0 12px">
+            Your cards, their text and their art stay as they are. This can't be undone, so make a 
+            <b>Share link</b>
+             first if you might want this version back.
+        </p>
+        <label style="display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700">
+            <input type="checkbox" id="rsTop" checked style="flex:none;width:20px;height:20px;min-width:20px;accent-color:var(--pink)">
+
+                        Also set the top bar back to the defaults (Punk collage, Xerox black &amp; white, photocopy effect on, default grit and lightness, proxy mark on, no black border, original layouts)
+                    
+        </label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+            <button type="button" id="rsGo" style="background:var(--pink);color:#111;border-color:#111">Reset styles</button>
+            <button type="button" id="rsNo">Cancel</button>
         </div>
     </dialog>
     <dialog id="faDlg" aria-labelledby="faT" style="width:min(560px,94vw)">
@@ -9981,6 +10001,47 @@
         $('#light').oninput = e => {
             st.light = +e.target.value;
             slid()
+        };
+        $('#resetAll').onclick = () => {
+            if (!st.cards.length) {
+                say('Load some cards first.');
+                return
+            }
+            const n = st.cards.filter(c => {
+                const k = c.name.toLowerCase();
+                return st.ov.has(k) || st.remix.get(k)
+            }).length;
+            $('#rsMsg').textContent = n ? `This removes every per-card change on ${n} of your ${st.cards.length} cards: their own style, colors, photocopy, grit, lightness, art treatment, zoom, pan and remixed layouts. Every card will follow the deck-wide settings again.` : `None of your ${st.cards.length} cards has its own settings right now, so only the top-bar settings can be reset.`;
+            $('#rsDlg').showModal()
+        };
+        $('#rsNo').onclick = () => $('#rsDlg').close();
+        $('#rsGo').onclick = () => {
+            $('#rsDlg').close();
+            st.ov.clear();
+            st.remix.clear();
+            if ($('#rsTop').checked) {
+                Object.assign(st, {
+                    style: 'punk',
+                    mode: 'mono',
+                    copy: true,
+                    grit: .6,
+                    light: 0,
+                    border: false,
+                    mark: true,
+                    seed: 1
+                });
+                $('#style').value = 'punk';
+                $('#look').value = 'mono';
+                $('#cust').hidden = true;
+                $('#copy').checked = true;
+                $('#grit').value = 60;
+                $('#grit').disabled = false;
+                $('#light').value = 0;
+                $('#border').checked = false;
+                $('#mark').checked = true
+            }
+            renderAll();
+            setTimeout(() => say($('#rsTop').checked ? 'All styles reset to the defaults.' : 'Per-card styles cleared. Every card now follows the top-bar settings.'), 50)
         };
         $('#shuffle').onclick = () => {
             st.seed++;
