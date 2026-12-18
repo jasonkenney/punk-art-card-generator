@@ -22,7 +22,7 @@ Everything runs in your browser. There is no build step, no server and no accoun
 
 ---
 
-Visit [https://jasonkenney.github.io/](https://jasonkenney.github.io/quick-and-easy-playtest/) to get started.
+Visit [[https://jasonkenney.github.io/quick-and-easy-playtest](https://jasonkenney.github.io/quick-and-easy-playtest/)] to get started.
 
 ---
 
