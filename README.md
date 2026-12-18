@@ -92,7 +92,7 @@ When printing the PDF, set scaling to **100% / Actual size** so the cards come o
 ### 7. Share your deck
 **Share link** compresses the deck (cards, styles, per-card edits and found museum art) into the URL. Anyone who opens the link sees the same cards.
 
-> **Note: Share links are LONG** so it is recommended to use a URL shortener like tinyurl.com to share links. For example: https://tinyurl.com/w5apjzzz shortens a URL with 4096 characters leading to a fully customized Lathiel, The Bounteous Dawn EDH playtest deck using multiple styles and selected public domain art.
+> **Note: Share links are LONG** so it is recommended to use a URL shortener like tinyurl.com to share links. For example: https://tinyurl.com/w5apjzzz shortens a URL with 4096 characters leading to a fully customized Lathiel, The Bounteous Dawn EDH playtest deck using multiple styles and selected public domain art. https://tinyurl.com/5n7uy632 is the same deck, but entirely in Gamma style cards.
 
 - **Uploaded images are not included** in share links. Images pulled from the public domain art search are preserved.
 - Share links point to fixed content. If you edit the deck afterwards, make a new link.
