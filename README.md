@@ -2,8 +2,6 @@
 
 A single-page web app for making printable playtest cards from a CSV file. It has 27 visual styles, from punk collage and Gamma-era playtest sheets to death metal album covers, and it can fill the art with **public-domain images from museum collections**.
 
-Everything runs in your browser. There is no build step, no server and no account. Open the HTML file and start making cards.
-
 > **For playtesting only.** These cards are meant for testing your own decks and designs at the kitchen table. They are not for sale and not for sanctioned play. By default every card carries a small "proxy – not for sale" mark.
 
 ---
@@ -14,15 +12,15 @@ Everything runs in your browser. There is no build step, no server and no accoun
 - **27 styles.** Each style has several layout variations, so a deck doesn't look stamped from one template.
 - **Public-domain art search.** It searches the Met, the Art Institute of Chicago, the Cleveland Museum of Art, the Rijksmuseum, Europeana and Openverse, and only returns images marked public domain or CC0.
 - **Your own art.** Upload images and match them to cards by file name.
-- **Per-card tweaks.** Each card can have its own style, colours, photocopy grit, art lightness, zoom and pan, or a remixed layout.
-- **Color looks.** Mono, riso, sepia, blueprint, full colour and others, plus a custom 3-colour palette.
-- **Print-ready export.** Get a PDF at true card size (2.5 × 3.5 in) on Letter or A4, or a ZIP of ~300 dpi PNGs. Each card can also be saved as its own PNG.
+- **Per-card tweaks.** Each card can have its own style, colors, photocopy grit, art lightness, zoom and pan, or a remixed layout.
+- **Color looks.** Mono, riso, sepia, blueprint, full color and others, plus a custom 3-color palette.
+- **Print-ready export.** Get a PDF at true card size (2.5 × 3.5 in) on Letter or A4, or a ZIP of 300 dpi PNGs. Each card can also be saved as its own PNG.
 - **Quantities.** Set `qty` in the CSV. The page shows each card once, and the PDF and PNG exports include every copy.
 - **Share links.** The whole deck, styles, edits and found art are packed into one URL that rebuilds the page for anyone who opens it.
 
 ---
 
-Visit [[https://jasonkenney.github.io/quick-and-easy-playtest](https://jasonkenney.github.io/quick-and-easy-playtest/)] to get started.
+Visit [jasonkenney.github.io/quick-and-easy-playtest](https://jasonkenney.github.io/quick-and-easy-playtest/) to get started.
 
 ---
 
@@ -42,11 +40,11 @@ The first row must be the headers. Only `name` is required.
 
 | Column | Meaning | Example |
 |---|---|---|
-| `name` | Card name (required) | `Xerox Wraith` |
+| `name` | Card name (required) | `Lantern Wraith` |
 | `cost` | Mana cost | `{2}{R}{R}` or `2RR` |
 | `type` | Type line | `Creature — Spirit` |
 | `text` | Rules text. Use `\n` or a line break inside quotes for new paragraphs. | `Flying` |
-| `flavor` | Flavor text | `Every copy a little darker than the last.` |
+| `flavor` | Flavor text | `Older than the village, and twice as patient.` |
 | `pt` | Power/toughness | `2/2` |
 | `qty` | Number of copies in exports (default 1) | `4` |
 | `art` | File name of an uploaded image to use | `wraith.jpg` |
@@ -55,9 +53,9 @@ Example:
 
 ```csv
 name,cost,type,text,flavor,pt,qty
-Xerox Wraith,{2}{B},Creature — Spirit,"Flying",Every copy a little darker than the last.,2/2,1
-Basement Show Goblin,{R},Creature — Goblin Rogue,"Haste",The ceiling is the limit.,1/1,4
-Feedback Loop,{1}{U}{U},Instant,Counter target spell. Its controller draws a card.,Play it louder.,,2
+Lantern Wraith,{2}{B},Creature — Spirit,"Flying",It walks the marsh road looking for whoever put it out.,2/2,1
+Harbor Fox,{R},Creature — Fox Rogue,"Haste","Quickest thief on the docks, and the only one the gulls fear.",1/1,4
+Second Thoughts,{1}{U}{U},Instant,Counter target spell. Its controller draws a card.,Every bold plan has a quieter one hiding behind it.,,2
 ```
 > CSV files can be created by sites like [Lucky Paper's List Formatter](https://luckypaper.co/resources/list-formatter/) or via pulls from Scryfall or other services.
 
@@ -69,24 +67,25 @@ Feedback Loop,{1}{U}{U},Instant,Counter target spell. Its controller draws a car
 
 ### 4. Pick a style and look
 - **Style** sets the card design for the whole deck.
-- **Look** sets the color treatment (mono, riso, sepia, full colour, custom 3-colour and others).
+- **Look** sets the color treatment (mono, riso, sepia, full color, custom 3-color and others).
 - **Shuffle layouts** rerolls the layout variations across the deck.
 - **Photocopy effect**, **Copier grit** and **Art lightness** control the photocopied texture. Lower the grit or raise the lightness if the art turns into a black blob.
 - **Black border** and **Proxy mark** turn the outer border and the "not for sale" mark on or off.
+- **Reset all styles** clears every card's own changes (style, colors, effects, zoom, pan and remixed layouts) so the whole deck follows the top-bar settings again. You can also set the top bar back to its defaults. A warning appears first, and your cards, text and art are kept.
 
 
 ### 5. Fine-tune single cards
 Each card has a **Modify** button. In the dialog you can:
 - **Remix** the card's layout
 - **Find** or **upload** art for just that card
-- Override the style, look, custom colours, photocopy, grit, lightness and art treatment
+- Override the style, look, custom colors, photocopy, grit, lightness and art treatment
 - **Zoom** and **pan** the art inside its frame
 
 There is also a **PNG** button under each card to download it on its own.
 
 ### 6. Print or export
 - **Download PDF** lays cards out at true size on **Letter** or **A4**, with the gap you choose (touching, or spaced for cutting).
-- **PNGs (.zip)** exports every card, copies included, as ~300 dpi PNG files (788 × 1100 px).
+- **PNGs (.zip)** exports every card, copies included, as 300 dpi PNG files (750 × 1050 px).
 
 When printing the PDF, set scaling to **100% / Actual size** so the cards come out at 2.5 × 3.5 in. Sleeving each proxy in front of a real card makes it easy to shuffle.
 
@@ -125,7 +124,7 @@ The search scores results with the card's name and type and with related words (
 
 [Email Me](mailto:jason@serialprizes.com)
 
---
+---
 
 ## Disclaimer
 
